@@ -3,30 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Funcionário de IA na sua empresa em 30 dias | Singullar Group</title>
-<meta name="description" content="Implementar IA na empresa sem rodar em círculos: um funcionário de IA com cargo, rotina e você aprovando, em 30 dias ou o valor volta. 10 vagas.">
+<title>Singullar Group | Empresa operada por funcionários de IA</title>
+<meta name="description" content="A Singullar Group é uma empresa de uma pessoa só, operada por funcionários de IA. Eles preparam o trabalho; uma pessoa aprova. Veja a rotina em uma demonstração.">
+<link rel="canonical" href="https://singullargroup.com/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Singullar Group">
-<meta property="og:title" content="Funcionário de IA na sua empresa em 30 dias | Singullar Group">
-<meta property="og:description" content="Implementar IA na empresa sem rodar em círculos: um funcionário de IA com cargo, rotina e você aprovando, em 30 dias ou o valor volta. 10 vagas.">
+<meta property="og:url" content="https://singullargroup.com/">
+<meta property="og:title" content="Singullar Group | Empresa operada por funcionários de IA">
+<meta property="og:description" content="Uma empresa de uma pessoa só, operada por funcionários de IA. Eles preparam o trabalho; uma pessoa aprova.">
 <meta name="twitter:card" content="summary">
 <style>
-/* Tokens da marca (mesmos do painel). Escuro: preferência do sistema, ou data-theme no <html>. */
+/* Tokens da marca (os mesmos do painel). Tema: preferência do sistema; o alternador grava data-theme no <html>. */
 :root{
   --bg:#f4f3ef; --card:#ffffff; --tx:#16171a; --mut:#6a6d75; --line:#e1dfd8;
   --acc:#4b3df2; --acc2:#16b8a6; --acc-tx:#ffffff;
   --glass:rgba(255,255,255,.72); --shadow:0 18px 40px -22px rgba(40,30,120,.35);
-  --acc-ink:#4b3df2;          /* índigo como texto */
-  --ok-ink:#0b7a6d;           /* verde-água escurecido para texto (AA sobre claro) */
-  --ok-soft:rgba(22,184,166,.13);
-  --acc-soft:rgba(75,61,242,.09);
-  --bad-ink:#b3261e; --bad-soft:rgba(179,38,30,.09);
-  --sunk:#ecebe5;             /* superfície rebaixada */
-  --bubble:#e3f4ef;           /* balão da mensagem enviada */
+  --acc-ink:#4b3df2; --ok-ink:#0b7a6d; --ok-soft:rgba(22,184,166,.14); --acc-soft:rgba(75,61,242,.09);
+  --bad-ink:#b3261e; --bad-soft:rgba(179,38,30,.09); --sunk:#ecebe5; --bubble:#e3f4ef;
+  --ink:#0b0c10; --ink-card:#14151b; --ink-tx:#f1f2f5; --ink-mut:#9a9da8; --ink-line:#262831;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
@@ -34,9 +32,9 @@
     --bg:#0b0c10; --card:#14151b; --tx:#f1f2f5; --mut:#9a9da8; --line:#262831;
     --acc:#8b82ff; --acc2:#3ee0cb; --acc-tx:#0b0c10;
     --glass:rgba(20,21,27,.72); --shadow:0 18px 40px -22px rgba(0,0,0,.8);
-    --acc-ink:#a49dff; --ok-ink:#3ee0cb; --ok-soft:rgba(62,224,203,.12);
-    --acc-soft:rgba(139,130,255,.12); --bad-ink:#ff8a80; --bad-soft:rgba(255,138,128,.12);
-    --sunk:#101116; --bubble:#12302b;
+    --acc-ink:#a49dff; --ok-ink:#3ee0cb; --ok-soft:rgba(62,224,203,.12); --acc-soft:rgba(139,130,255,.13);
+    --bad-ink:#ff8a80; --bad-soft:rgba(255,138,128,.12); --sunk:#101116; --bubble:#12302b;
+    --ink:#050608; --ink-card:#101116;
     color-scheme:dark;
   }
 }
@@ -44,294 +42,186 @@
   --bg:#0b0c10; --card:#14151b; --tx:#f1f2f5; --mut:#9a9da8; --line:#262831;
   --acc:#8b82ff; --acc2:#3ee0cb; --acc-tx:#0b0c10;
   --glass:rgba(20,21,27,.72); --shadow:0 18px 40px -22px rgba(0,0,0,.8);
-  --acc-ink:#a49dff; --ok-ink:#3ee0cb; --ok-soft:rgba(62,224,203,.12);
-  --acc-soft:rgba(139,130,255,.12); --bad-ink:#ff8a80; --bad-soft:rgba(255,138,128,.12);
-  --sunk:#101116; --bubble:#12302b;
+  --acc-ink:#a49dff; --ok-ink:#3ee0cb; --ok-soft:rgba(62,224,203,.12); --acc-soft:rgba(139,130,255,.13);
+  --bad-ink:#ff8a80; --bad-soft:rgba(255,138,128,.12); --sunk:#101116; --bubble:#12302b;
+  --ink:#050608; --ink-card:#101116;
   color-scheme:dark;
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);
-  font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);overflow-x:hidden;
+  font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
     radial-gradient(800px 420px at 12% -8%, color-mix(in srgb, var(--acc) 20%, transparent), transparent 70%),
     radial-gradient(700px 400px at 95% 0%, color-mix(in srgb, var(--acc2) 16%, transparent), transparent 70%)}
-h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid color-mix(in srgb, var(--acc) 60%, transparent);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--card);padding:10px 14px;border-radius:10px;border:1px solid var(--line)}
-.skip:focus{top:12px}
-
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb, var(--acc) 65%, transparent);outline-offset:3px;border-radius:8px}
+.mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:60;background:var(--card);padding:10px 14px;border-radius:10px;border:1px solid var(--line)}
+.skip:focus{top:72px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 @media (max-width:560px){.wrap{padding:0 16px}}
-.measure{max-width:64ch}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.kicker::before{content:"";width:22px;height:1px;background:currentColor}
-.prose p{color:var(--mut)}
-.prose p + p{margin-top:1.05em}
-.prose strong{color:var(--tx);font-weight:650}
-section{scroll-margin-top:84px}
-.mt{margin-top:18px}
+section{scroll-margin-top:96px}
 
-/* Faixa e topo */
-.faixa{margin:0;font-size:13.5px;font-weight:550;text-align:center;padding:9px 16px;color:var(--tx);
-  background:color-mix(in srgb, var(--acc) 8%, var(--bg));border-bottom:1px solid var(--line);letter-spacing:.01em}
-.faixa span{color:var(--mut);padding:0 .35em}
-.topo{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  background:var(--glass);border-bottom:1px solid var(--line)}
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.logo{display:flex;align-items:flex-end;gap:9px;text-decoration:none}
+/* Progresso de leitura e menu em pílula */
+.progresso{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.menu{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;width:min(980px,calc(100% - 24px));
+  display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;
+  background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.logo{display:flex;align-items:flex-end;gap:7px;text-decoration:none;flex:none}
 /* Logo original do dono: só recortamos a margem em branco, com escala uniforme (nada é esticado). */
 .sg-logo{width:140px;aspect-ratio:650/220;overflow:hidden;flex:none}
 .sg-logo img{display:block;width:157.54%;height:auto;margin-left:-29.23%;margin-top:-26.15%}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sg-logo img{filter:invert(1)}}
 :root[data-theme="dark"] .sg-logo img{filter:invert(1)}
 .sg-group{font-size:11px;font-weight:300;letter-spacing:.34em;text-transform:uppercase;line-height:1;margin-bottom:10px;color:var(--mut)}
+.menu .sg-logo{width:104px}
+.menu .sg-group{font-size:9.5px;margin-bottom:7px}
+.menu nav{margin-left:auto}
+.menu nav ul{list-style:none;display:flex;gap:2px;margin:0;padding:0}
+.menu nav a{display:block;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:550;color:var(--mut);text-decoration:none}
+.menu nav a:hover{color:var(--tx);background:color-mix(in srgb, var(--tx) 6%, transparent)}
+.tema{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--mut)}
+.tema:hover{color:var(--tx)}
+.tema svg{width:18px;height:18px}
+.tema .lua{display:none}
+:root[data-theme="dark"] .tema .sol{display:none}
+:root[data-theme="dark"] .tema .lua{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tema .sol{display:none}:root:not([data-theme="light"]) .tema .lua{display:block}}
+.menu .btn{padding:10px 16px;font-size:14px;border-radius:999px}
+@media (max-width:900px){.menu nav{display:none}.menu .tema{margin-left:auto}}
+@media (max-width:520px){.menu .btn{display:none}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:14px;border:0;cursor:pointer;
-  font:inherit;font-size:16.5px;font-weight:650;text-decoration:none;color:var(--acc-tx);
+  font-size:16px;font-weight:650;text-decoration:none;color:var(--acc-tx);white-space:nowrap;
   background:linear-gradient(135deg,var(--acc),color-mix(in srgb, var(--acc) 72%, var(--acc2)));
   box-shadow:0 12px 26px -12px var(--acc);transition:transform .14s, box-shadow .14s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -12px var(--acc)}
 .btn svg{width:18px;height:18px;flex:none}
-.btn-sm{padding:10px 16px;font-size:14.5px;border-radius:12px}
-@media (max-width:560px){.topo .btn-sm{display:none}}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.btn.sec:hover{border-color:color-mix(in srgb, var(--tx) 35%, var(--line))}
 
+/* Cabeçalho de seção: etiqueta em pílula, título curto, uma frase */
+.bloco{padding:clamp(88px,12vw,152px) 0}
+.cab{text-align:center;max-width:760px;margin:0 auto clamp(40px,6vw,64px)}
+.cab.esq{text-align:left;margin-left:0}
+.pilula{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--mut)}
+.pilula i{width:6px;height:6px;border-radius:50%;background:var(--acc2)}
+.cab h2{margin-top:20px;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.038em;font-weight:740}
+.cab p{margin:18px auto 0;font-size:clamp(1.04rem,1.5vw,1.18rem);color:var(--mut);max-width:52ch}
+.cab.esq p{margin-left:0}
+.destaque{color:var(--acc-ink)}
+
+/* Revelação ao rolar: só quando há JS e movimento permitido (classe .mov no <html>) */
+.mov .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s}
+.mov .cab h2.rv{filter:blur(6px)}
+.mov .rv.in,.mov .cab h2.rv.in{opacity:1;transform:none;filter:none}
+.mov .rv.d1{transition-delay:.08s}.mov .rv.d2{transition-delay:.16s}.mov .rv.d3{transition-delay:.24s}
 /* Herói */
-.heroi{padding:clamp(56px,10vw,120px) 0 clamp(64px,9vw,112px)}
-.heroi h1{font-size:clamp(2.3rem,6.4vw,5.1rem);line-height:1.02;letter-spacing:-.04em;font-weight:750;max-width:17ch}
-.heroi h1 .quebra{display:block;color:var(--acc-ink);margin-top:.12em}
-.heroi .sub{margin-top:32px;font-size:clamp(1.08rem,1.6vw,1.27rem);line-height:1.55;color:var(--mut);max-width:56ch}
-.heroi .sub strong{color:var(--tx);font-weight:600}
-.heroi .acao{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-.heroi .acao p{font-size:14.5px;color:var(--mut);max-width:44ch;line-height:1.5}
-
-/* Blocos */
-.bloco{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
-.bloco h2{font-size:clamp(1.85rem,3.9vw,3rem);line-height:1.08;letter-spacing:-.032em;font-weight:720}
-
-/* Situação: título à esquerda, texto à direita */
-.dupla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
-.dupla .prose{font-size:1.08rem}
-.dupla .prose p:last-child{color:var(--tx);font-size:1.22rem;line-height:1.5;font-weight:560;letter-spacing:-.01em;
-  padding-top:1.1em;border-top:1px solid var(--line);margin-top:1.4em}
-@media (max-width:860px){.dupla{grid-template-columns:1fr}}
-
-/* Mecanismo: ficha do cargo, em linhas */
-.intro{margin-top:20px;font-size:1.1rem;color:var(--mut);max-width:60ch}
-.ficha{margin:48px 0 0;padding:0;list-style:none;border-top:1px solid var(--tx)}
-.ficha li{display:grid;grid-template-columns:72px minmax(0,4fr) minmax(0,8fr);gap:8px 28px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.ficha .num{font-size:14px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.ficha h3{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03em;font-weight:720;line-height:1}
-.ficha p{color:var(--mut);max-width:58ch}
-.ficha li:last-child h3{color:var(--acc-ink)}
-@media (max-width:720px){.ficha li{grid-template-columns:44px 1fr}.ficha p{grid-column:2}}
-.declaracao{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:end}
-.declaracao p{color:var(--mut);font-size:1.08rem}
-.declaracao .terca{font-size:clamp(1.5rem,2.8vw,2.15rem);line-height:1.15;letter-spacing:-.025em;font-weight:680;color:var(--tx)}
-@media (max-width:860px){.declaracao{grid-template-columns:1fr}}
-
-/* Demonstrações: superfície de sistema */
-.demo-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:36px}
-.demo-cab h2{margin-top:16px;max-width:18ch}
-.demo-cab p{color:var(--mut);max-width:46ch;font-size:1.06rem}
-.selo-demo{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;
-  padding:5px 10px;border-radius:99px;border:1px dashed color-mix(in srgb, var(--mut) 60%, transparent);color:var(--mut)}
-.sistema{border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
-.barra-sis{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:12px 18px;border-bottom:1px solid var(--line);
-  background:var(--glass);font-size:13.5px;color:var(--mut)}
-.barra-sis b{color:var(--tx);font-weight:620}
-.barra-sis .vivo{display:inline-flex;align-items:center;gap:7px}
-.barra-sis .vivo i{width:8px;height:8px;border-radius:50%;background:var(--acc2)}
-.sis-corpo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-@media (max-width:900px){.sis-corpo{grid-template-columns:1fr}}
-.linha{padding:26px clamp(18px,3vw,32px) 30px}
-.linha h3,.fila h3{font-size:12.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 18px}
-.momentos{list-style:none;margin:0;padding:0}
-.momento{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px}
-.momento .quando{font-size:13.5px;font-weight:620;color:var(--tx);padding-top:14px}
-.momento ol{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--line)}
-.acao-item{position:relative;padding:12px 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:flex-start}
-.acao-item::before{content:"";position:absolute;left:-27px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--mut)}
-.acao-item[data-estado="feito"]::before,.acao-item[data-estado="aprovado"]::before{border-color:var(--acc2);background:var(--acc2)}
-.acao-item[data-estado="aprovacao"]::before,.acao-item[data-estado="editando"]::before{border-color:var(--acc)}
-.acao-item[data-estado="recusado"]::before{border-color:var(--bad-ink)}
-.acao-item{flex-direction:column;gap:8px}
-.acao-item p{font-size:15.5px;line-height:1.5}
-@media (max-width:560px){.momento{grid-template-columns:1fr}.momento .quando{padding:8px 0 0}.momento ol{margin-left:4px}}
-.estado{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:620;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.heroi{position:relative;padding:clamp(150px,20vw,200px) 0 clamp(56px,8vw,96px);text-align:center;overflow:hidden}
+.faixa{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);color:var(--tx);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.faixa span{color:var(--mut)}
+.heroi h1{margin:28px auto 0;font-size:clamp(2.7rem,8vw,6rem);line-height:.98;letter-spacing:-.05em;font-weight:780;max-width:12ch}
+.heroi h1 .destaque{background:linear-gradient(100deg,var(--acc) 10%,color-mix(in srgb, var(--acc) 55%, var(--acc2)));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.heroi .sub{margin:28px auto 0;font-size:clamp(1.08rem,1.8vw,1.3rem);line-height:1.5;color:var(--mut);max-width:40ch}
+.heroi .sub span{display:block}
+.heroi .sub span + span{color:var(--tx);font-weight:560;margin-top:4px}
+.heroi .acoes{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.fatos{margin:30px auto 0;font-size:12px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);max-width:74ch;line-height:1.9}
+.fatos b{color:var(--tx);font-weight:700}
+.fatos span{padding:0 .5em;opacity:.6}
+.exemplo{font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border:1px dashed color-mix(in srgb, var(--mut) 60%, transparent);border-radius:999px;padding:2px 8px}
+/* Etiqueta de estado */
+.estado{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:620;padding:4px 10px;border-radius:99px;white-space:nowrap;line-height:1.4}
+.estado::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .estado[data-e="feito"],.estado[data-e="aprovado"]{color:var(--ok-ink);background:var(--ok-soft)}
-.estado[data-e="aprovacao"],.estado[data-e="editando"]{color:var(--acc-ink);background:var(--acc-soft)}
+.estado[data-e="espera"],.estado[data-e="editando"]{color:var(--acc-ink);background:var(--acc-soft)}
 .estado[data-e="recusado"]{color:var(--bad-ink);background:var(--bad-soft)}
+.frase-grande{margin:clamp(80px,11vw,140px) auto 0;max-width:22ch;text-align:center;font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.1;letter-spacing:-.04em;font-weight:740}
+.frase-grande span{color:var(--acc-ink)}
 
-.fila{padding:26px clamp(18px,3vw,28px) 30px;background:var(--sunk);border-left:1px solid var(--line)}
-@media (max-width:900px){.fila{border-left:0;border-top:1px solid var(--line)}}
-.fila-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
-.fila-topo h3{margin:0}
-.contador{font-size:13.5px;color:var(--mut)}
-.contador b{color:var(--tx);font-variant-numeric:tabular-nums}
-.itens{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:opacity .2s,border-color .2s}
-.item-topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 10px;align-items:flex-start}
-.item h4{margin:0;font-size:15.5px;font-weight:650;line-height:1.35}
-.item .det{margin-top:6px;font-size:14px;color:var(--mut);line-height:1.5}
-.item .nota-ed{display:none;margin-top:10px;font-size:13.5px;color:var(--acc-ink)}
-.item[data-estado="editando"]{border-color:color-mix(in srgb, var(--acc) 55%, var(--line))}
-.item[data-estado="editando"] .nota-ed{display:block}
-.item[data-estado="aprovado"],.item[data-estado="recusado"]{opacity:.78}
-.bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.bts button{font:inherit;font-size:14px;font-weight:620;padding:8px 14px;border-radius:10px;cursor:pointer;
-  border:1px solid var(--line);background:transparent;color:var(--tx);min-height:38px}
-.bts button:hover{border-color:var(--tx)}
-.bts .aprovar{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-.bts .recusar{color:var(--bad-ink)}
-.bts .desfazer{color:var(--mut)}
-.aviso-demo{margin-top:16px;font-size:13px;color:var(--mut);line-height:1.5}
+/* Herói da página institucional */
+.heroi h1{max-width:14ch}
+.heroi .sub{max-width:36ch}
 
-/* O que você recebe: um destaque e dois apoios */
-.entregas{margin-top:44px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
-.entrega{padding:28px;border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
-.entrega h3{font-size:1.28rem;letter-spacing:-.018em;font-weight:680;margin-bottom:10px;line-height:1.25}
-.entrega p{color:var(--mut)}
-.entrega.maior{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:28px;
-  background:linear-gradient(160deg, color-mix(in srgb, var(--acc) 9%, var(--card)), var(--card) 60%)}
-.entrega.maior h3{font-size:clamp(1.55rem,2.6vw,2.05rem);letter-spacing:-.03em;line-height:1.12;max-width:16ch}
-.entrega.maior p{font-size:1.06rem;max-width:44ch}
-.dia30{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink)}
-@media (max-width:820px){.entregas{grid-template-columns:1fr}.entrega.maior{grid-row:auto}}
-.porque{margin-top:56px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 56px}
-.porque h3{font-size:1.15rem;font-weight:680;letter-spacing:-.01em}
-.porque p{font-size:1.14rem;line-height:1.6;color:var(--tx);max-width:60ch}
-@media (max-width:820px){.porque{grid-template-columns:1fr}}
+/* Sala: painel escuro nos dois temas */
+.sala{--p-acc:#8b82ff;--p-ok:#3ee0cb;border-radius:28px;background:var(--ink);color:var(--ink-tx);border:1px solid var(--ink-line);
+  padding:clamp(14px,2.4vw,28px);box-shadow:0 40px 80px -40px color-mix(in srgb, var(--acc) 60%, transparent)}
+.sala-topo{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:4px 4px 18px}
+.relogio{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.fase{font-size:13px;font-weight:620;padding:6px 12px;border-radius:999px;background:rgba(139,130,255,.16);color:#c9c5ff;transition:background .5s,color .5s}
+.sala[data-fase="manha"] .fase{background:rgba(62,224,203,.15);color:var(--p-ok)}
+.sala .exemplo{color:var(--ink-mut);border-color:rgba(154,157,168,.5)}
+.pausa{margin-left:auto;font-size:13px;font-weight:620;padding:8px 14px;border-radius:999px;border:1px solid var(--ink-line);background:transparent;color:var(--ink-tx);cursor:pointer;min-height:40px}
+.pausa:hover{background:rgba(255,255,255,.06)}
+.sala-grade{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.sala-grade{grid-template-columns:1fr}}
 
-/* Como funciona: título fixo e passos numerados */
-.passos-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
-.passos-grade > div:first-child{position:sticky;top:110px}
-@media (max-width:860px){.passos-grade{grid-template-columns:1fr}.passos-grade > div:first-child{position:static}}
-.passos{list-style:none;margin:0;padding:0;counter-reset:p}
-.passo{position:relative;padding:0 0 34px 64px}
-.passo::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;
-  display:grid;place-items:center;font-size:15px;font-weight:680;color:var(--tx);background:var(--card);border:1px solid var(--line);font-variant-numeric:tabular-nums}
-.passo::after{content:"";position:absolute;left:20px;top:42px;bottom:4px;width:1px;background:var(--line)}
-.passo:last-child{padding-bottom:0}
-.passo:last-child::after{display:none}
-.passo:last-child::before{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
-.passo h3{font-size:1.16rem;font-weight:660;letter-spacing:-.012em;line-height:1.35}
-.passo p{margin-top:6px;color:var(--mut);max-width:56ch}
-.passo:last-child h3{font-size:1.4rem;letter-spacing:-.02em}
-
-/* Fundadora e preço */
-.fundadora h2{max-width:22ch}
-.resposta{margin-top:28px;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.3;letter-spacing:-.02em;font-weight:600;max-width:34ch}
-.fund-grade{margin-top:48px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 56px;align-items:start}
-@media (max-width:900px){.fund-grade{grid-template-columns:1fr}}
-.regras{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
-.regras li{padding:18px 0;border-bottom:1px solid var(--line);color:var(--mut)}
-.regras li strong{color:var(--tx);font-weight:650}
-.prose p.fecho-fund{margin-top:26px;color:var(--tx);font-size:1.08rem;max-width:60ch}
-.preco{position:sticky;top:110px;padding:32px;border-radius:18px;background:var(--tx);color:var(--bg);overflow:hidden}
-.preco::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;
-  background:radial-gradient(circle, color-mix(in srgb, var(--acc2) 45%, transparent), transparent 70%);pointer-events:none}
-.preco .rot{font-size:12.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.preco .valor{margin-top:14px;font-size:clamp(3rem,6vw,4.4rem);font-weight:760;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
-.preco .valor small{font-size:.3em;font-weight:600;letter-spacing:0;opacity:.85;margin-left:.3em}
-.preco hr{border:0;border-top:1px solid color-mix(in srgb, var(--bg) 22%, transparent);margin:24px 0}
-.preco dl{margin:0;display:grid;gap:14px;font-size:14.5px}
-.preco dt{opacity:.78;font-size:13px}
-.preco dd{margin:2px 0 0;font-weight:600}
-@media (max-width:900px){.preco{position:relative;top:auto}}
-
-/* Garantia: documento com régua dupla */
-.garantia{position:relative;border:1px solid var(--tx);border-radius:18px;padding:clamp(28px,5vw,64px);background:var(--card)}
-.garantia::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:13px;pointer-events:none}
-.garantia h2{max-width:20ch}
-.garantia .lead-g{margin-top:24px;font-size:1.1rem;max-width:64ch}
-.criterio{margin:28px 0;padding:22px 24px;border-radius:14px;background:var(--ok-soft);color:var(--tx);font-size:1.12rem;line-height:1.55;max-width:60ch;
-  border-left:3px solid var(--acc2)}
-.criterio .rot{display:block;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ok-ink);margin-bottom:8px}
-.garantia .limite{color:var(--mut);font-size:1.08rem;max-width:64ch}
-
-/* Objeções */
-.obj-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
-@media (max-width:860px){.obj-grade{grid-template-columns:1fr}}
-.objecoes{border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;
-  font-size:1.1rem;font-weight:620;letter-spacing:-.01em;line-height:1.4}
-summary::-webkit-details-marker{display:none}
-summary .mais{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);position:relative;transition:background .2s}
-summary .mais::before,summary .mais::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--tx);transform:translate(-50%,-50%)}
-summary .mais::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
-details[open] summary .mais::after{transform:translate(-50%,-50%) rotate(0deg)}
-details[open] summary .mais{background:var(--card)}
-summary:hover .mais{border-color:var(--tx)}
-details > p{padding:0 48px 24px 0;color:var(--mut);max-width:62ch}
-@media (max-width:560px){details > p{padding-right:0}}
-
-/* Formulário e prévia */
-.form-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:40px}
-@media (max-width:960px){.form-grade{grid-template-columns:1fr}}
-form{display:flex;flex-direction:column;gap:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.4vw,36px);box-shadow:var(--shadow);min-width:0}
-.campo{display:flex;flex-direction:column;gap:8px;border:0;margin:0;padding:0;min-width:0}
-.campo > label,.campo > legend{font-weight:650;font-size:1.02rem;line-height:1.4;padding:0}
-.campo legend{margin-bottom:4px}
-.campo .n{color:var(--mut);font-variant-numeric:tabular-nums;margin-right:.35em}
-.ajuda{font-size:14px;color:var(--mut);line-height:1.45}
-input[type=text],textarea{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
-textarea{min-height:84px;resize:vertical;line-height:1.5}
-input[type=text]:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb, var(--acc) 20%, transparent)}
-input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad-ink)}
-.opcoes{display:flex;flex-wrap:wrap;gap:8px}
-.opcoes label{position:relative}
-.opcoes input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.opcoes span{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
-  font-size:15px;cursor:pointer;transition:border-color .15s, background .15s}
-.opcoes label:hover span{border-color:color-mix(in srgb, var(--tx) 40%, var(--line))}
-.opcoes input:checked + span{border-color:var(--acc);background:var(--acc-soft);color:var(--tx);font-weight:620}
-.opcoes input:focus-visible + span{outline:3px solid color-mix(in srgb, var(--acc) 60%, transparent);outline-offset:2px}
-.opcoes.invalido span{border-color:var(--bad-ink)}
-.dois{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media (max-width:560px){.dois{grid-template-columns:1fr}}
-.concorda{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mut);line-height:1.5;cursor:pointer}
-.concorda input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}
-.concorda input[aria-invalid="true"]{outline:2px solid var(--bad-ink);outline-offset:2px}
-.erro{margin:0;padding:12px 14px;border-radius:12px;background:var(--bad-soft);color:var(--bad-ink);font-size:15px;font-weight:600}
-.erro[hidden]{display:none}
-.envio{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.envio p{font-size:14.5px;color:var(--mut)}
-
-.previa-col{position:sticky;top:96px;min-width:0}
-.previa-col .kicker{margin-bottom:14px}
-@media (max-width:960px){.previa-col{position:static}}
-.previa{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.previa-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--glass)}
-.avatar{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em;
-  color:var(--bg);background:var(--tx)}
-.previa-cab b{display:block;font-size:15px;line-height:1.2}
-.previa-cab span{font-size:13px;color:var(--mut)}
-.conversa{padding:20px 16px 22px;min-height:300px;background:
-  radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--mut) 18%, transparent) 1px, transparent 0) 0 0/18px 18px, var(--sunk);
-  display:flex;flex-direction:column;align-items:flex-end}
-.balao{max-width:94%;background:var(--bubble);color:var(--tx);border-radius:14px 14px 4px 14px;padding:12px 14px 8px;
-  font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.06)}
-.balao .vazio{color:var(--mut)}
-.balao .hora{display:block;text-align:right;font-size:11.5px;color:var(--mut);margin-top:4px}
-.cursor{display:inline-block;width:2px;height:1.05em;vertical-align:-2px;background:var(--acc);margin-left:1px;animation:pisca 1s steps(1) infinite}
+.equipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.func{background:var(--ink-card);border:1px solid var(--ink-line);border-radius:16px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;
+  align-content:start;min-height:122px;transition:border-color .4s, box-shadow .4s}
+.func .av{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:650;letter-spacing:.04em;
+  background:rgba(255,255,255,.06);color:var(--ink-mut);transition:background .4s,color .4s}
+.func b{font-size:14.5px;font-weight:650;letter-spacing:-.01em;line-height:1.25;align-self:end}
+.func small{font-size:12.5px;color:var(--ink-mut);line-height:1.3}
+.func .faz{grid-column:1/-1;margin-top:10px;font-size:13.5px;line-height:1.4;color:var(--ink-mut);min-height:2.8em}
+.func[data-s="trabalhando"]{border-color:var(--p-acc);box-shadow:0 0 0 3px rgba(139,130,255,.14)}
+.func[data-s="trabalhando"] .av{background:var(--p-acc);color:#0b0c10;animation:pulso 1.2s ease-in-out infinite}
+.func[data-s="trabalhando"] .faz{color:var(--ink-tx)}
+.func[data-s="trabalhando"] .faz::after{content:"";display:inline-block;width:7px;height:1em;margin-left:4px;vertical-align:-2px;background:var(--p-acc);animation:pisca 1s steps(2) infinite}
+.func[data-s="pronto"] .av{background:rgba(62,224,203,.16);color:var(--p-ok)}
+.func[data-s="pronto"] .faz{color:var(--p-ok)}
+@keyframes pulso{50%{transform:scale(1.08)}}
 @keyframes pisca{50%{opacity:0}}
-.legenda{margin-top:14px;font-size:14.5px;color:var(--mut);line-height:1.5;display:flex;gap:10px}
-.legenda::before{content:"";flex:none;width:3px;border-radius:3px;background:var(--acc2)}
+@media (max-width:460px){.func{padding:12px;min-height:136px}.func .av{width:34px;height:34px;font-size:11px}.func b{font-size:13.5px}}
+
+.fila-a{background:var(--ink-card);border:1px solid var(--ink-line);border-radius:16px;padding:16px}
+.fila-a-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.fila-a-topo h3{font-size:15px;font-weight:650}
+.fila-a-topo span{font-size:13px;color:var(--ink-mut);font-variant-numeric:tabular-nums}
+.fila-a ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--ink-line);
+  opacity:.16;transition:opacity .5s, transform .5s, border-color .4s;transform:translateY(6px)}
+.it h4{font-size:14px;font-weight:620;line-height:1.3}
+.it p{grid-column:1;font-size:12.5px;color:var(--ink-mut);line-height:1.35}
+.it .tag{grid-row:1/span 2;grid-column:2;font-size:11.5px;font-weight:650;padding:4px 9px;border-radius:999px;white-space:nowrap;visibility:hidden;background:rgba(139,130,255,.16);color:#c9c5ff}
+.it[data-e="espera"],.it[data-e="aprovado"]{opacity:1;transform:none}
+.it[data-e="espera"] .tag,.it[data-e="aprovado"] .tag{visibility:visible}
+.it[data-e="aprovado"]{border-color:rgba(62,224,203,.4)}
+.it[data-e="aprovado"] .tag{background:rgba(62,224,203,.15);color:var(--p-ok)}
+.sala-nota{margin-top:16px;padding:0 4px;font-size:13px;color:var(--ink-mut)}
+
+/* Regras */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.regra{padding:28px 26px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.regra .mono{font-size:12.5px;color:var(--acc-ink);font-weight:650}
+.regra h3{margin-top:14px;font-size:1.35rem;letter-spacing:-.025em;font-weight:720}
+.regra p{margin-top:8px;color:var(--mut);font-size:15.5px}
+@media (max-width:860px){.tres{grid-template-columns:1fr}}
+
+/* Cargos */
+.cargos{list-style:none;margin:0 auto;padding:0;max-width:820px;border-radius:24px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.cargos li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 26px;border-bottom:1px solid var(--line)}
+.cargos li:last-child{border-bottom:0}
+.cargos b{font-weight:650;letter-spacing:-.01em}
+.cargos span{color:var(--mut);font-size:15px;text-align:right}
+@media (max-width:520px){.cargos li{padding:15px 18px;flex-direction:column;gap:2px}.cargos span{text-align:left}}
 
 /* Fecho */
-.fecho{padding:clamp(80px,12vw,150px) 0;border-top:1px solid var(--line);text-align:center}
-.fecho h2{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.045em;font-weight:750;margin:0 auto;max-width:14ch}
-.fecho p{margin:28px auto 0;max-width:58ch;color:var(--mut);font-size:1.12rem}
-.fecho p + p{margin-top:14px;color:var(--tx);font-weight:600}
-.fecho .btn{margin-top:36px}
-
+.fecho{padding:0 0 clamp(88px,12vw,152px);text-align:center}
+.fecho .frase-grande{margin-top:0}
+.fecho .liga{display:inline-block;margin-top:36px;font-weight:620;color:var(--acc-ink);text-underline-offset:4px}
 footer{border-top:1px solid var(--line);padding:36px 0 48px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px 48px;align-items:end}
 footer p{font-size:14px;color:var(--mut);max-width:70ch;line-height:1.6}
@@ -347,571 +237,264 @@ footer .contato{text-align:right}
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
 
-<p class="faixa">Empresas Fundadoras<span aria-hidden="true">·</span>10 vagas<span aria-hidden="true">·</span>implementação individual</p>
-
-<header class="topo">
-  <div class="wrap">
-    <a class="logo" href="#conteudo" aria-label="Singullar Group, início da página"><span class="sg-logo"><img src="logo-singullar.svg" alt="" width="1408" height="768"></span><span class="sg-group">Group</span></a>
-    <a class="btn btn-sm" href="#perguntas">Responder as 5 perguntas</a>
-  </div>
+<header class="menu">
+  <a class="logo" href="#topo" aria-label="Singullar Group, início da página"><span class="sg-logo"><img src="logo-singullar.svg" alt="" width="1408" height="768"></span><span class="sg-group">Group</span></a>
+  <nav aria-label="Seções">
+    <ul>
+      <li><a href="#sala">A equipe trabalhando</a></li>
+      <li><a href="#regras">As regras</a></li>
+      <li><a href="#cargos">Os cargos</a></li>
+    </ul>
+  </nav>
+  <button class="tema" id="tema" type="button" aria-label="Mudar o tema">
+    <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+  </button>
 </header>
 
 <main id="conteudo">
 
-  <!-- Herói -->
-  <section class="heroi" aria-labelledby="titulo">
+  <section class="heroi" id="topo" aria-labelledby="titulo">
     <div class="wrap">
-      <h1 id="titulo">Se a IA não pegou na sua empresa, o problema não foi a ferramenta. <span class="quebra">Ninguém deu um cargo a ela.</span></h1>
-      <p class="sub">Em 30 dias, a Singullar coloca um funcionário de IA trabalhando em uma área da sua empresa: com função escrita, rotina todo dia e você aprovando cada passo na tela. <strong>Se no dia 30 ele não estiver rodando, devolvemos o valor.</strong></p>
-      <div class="acao">
-        <a class="btn" href="#perguntas">Responder as 5 perguntas
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <p>Leva uns 3 minutos. As respostas vão para o nosso WhatsApp e viram a pauta de uma conversa de 30 minutos, sem custo.</p>
+      <p class="faixa">Singullar Group <span aria-hidden="true">·</span> empresa de uma pessoa só</p>
+      <h1 id="titulo">Uma pessoa. Uma equipe de <span class="destaque">funcionários de IA</span>.</h1>
+      <p class="sub"><span>Eles preparam o trabalho de cada área, à noite.</span><span>Uma pessoa aprova de manhã.</span></p>
+      <div class="acoes">
+        <a class="btn" href="#sala">Ver a equipe trabalhando
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12m0 0-5-5m5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
+      <p class="fatos"><b>8 cargos</b><span aria-hidden="true">·</span>9 apps<span aria-hidden="true">·</span>nada sai sem um clique</p>
     </div>
   </section>
 
-  <!-- A situação -->
-  <section class="bloco" aria-labelledby="t-situacao">
-    <div class="wrap dupla">
-      <div>
-        <span class="kicker">A situação</span>
-        <h2 id="t-situacao" class="mt">Você já viu esse filme.</h2>
-      </div>
-      <div class="prose measure">
-        <p>Alguém assinou o ChatGPT. Um funcionário escreveu um prompt ótimo e depois parou de usar. Uma automação funcionou por duas semanas e quebrou numa sexta à noite. Teve uma apresentação de consultoria com a palavra "transformação" em todo slide e nenhuma mudança na segunda-feira.</p>
-        <p>E a sua agenda continua igual: reunião que termina sem ata, tarefa combinada que ninguém cobra, cliente que espera resposta porque cada um achou que o outro ia responder.</p>
-        <p>Isso não é falta de vontade da sua equipe. É que ferramenta espera ser usada. E numa empresa cheia, ninguém tem tempo de usar.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- O mecanismo -->
-  <section class="bloco" aria-labelledby="t-mecanismo">
+  <section class="bloco" id="sala" aria-labelledby="t-sala" style="padding-top:0">
     <div class="wrap">
-      <span class="kicker">O mecanismo</span>
-      <h2 id="t-mecanismo" class="mt">Ferramenta espera. Funcionário trabalha.</h2>
-      <p class="intro">A diferença entre a IA que você testou e um funcionário de IA são quatro coisas. Sem elas, qualquer IA vira mais um aplicativo esquecido.</p>
-      <ol class="ficha">
-        <li><span class="num" aria-hidden="true">01</span><h3>Cargo.</h3><p>Uma função escrita, como a de qualquer contratado: o que ele faz, o que ele não faz e quando ele deve parar e perguntar.</p></li>
-        <li><span class="num" aria-hidden="true">02</span><h3>Mesa.</h3><p>Acesso aos lugares onde o trabalho daquela área acontece, e só a eles.</p></li>
-        <li><span class="num" aria-hidden="true">03</span><h3>Rotina.</h3><p>O que ele faz todo dia sem ninguém pedir. Ninguém precisa lembrar de abrir nada.</p></li>
-        <li><span class="num" aria-hidden="true">04</span><h3>Chefe.</h3><p>Você. Ele lê, prepara e propõe. Você aprova, corrige ou recusa na tela. Nada é enviado, publicado ou pago sem o seu clique.</p></li>
-      </ol>
-      <div class="declaracao">
-        <p>A IA nas empresas não é futuro: já tem empresa sendo operada por ela. A nossa é uma. Somos uma empresa de uma pessoa só, operada no dia a dia por funcionários de IA ligados aos nossos apps: CRM, financeiro, atas de reunião, tarefas, tráfego, jurídico.</p>
-        <p class="terca">Não estamos descrevendo uma teoria. Estamos descrevendo a nossa terça-feira.</p>
+      <div class="cab">
+        <span class="pilula rv"><i aria-hidden="true"></i>Demonstração</span>
+        <h2 id="t-sala" class="rv">Uma noite na Singullar.</h2>
+        <p class="rv">Cada funcionário de IA prepara o trabalho da sua área e deixa na fila. De manhã, uma pessoa aprova.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- Demonstração 1: a rotina -->
-  <section class="bloco" aria-labelledby="t-rotina" id="rotina">
-    <div class="wrap">
-      <div class="demo-cab">
-        <div>
-          <span class="selo-demo">Demonstração</span>
-          <h2 id="t-rotina">A rotina do nosso funcionário de operações</h2>
+      <p class="sr">Demonstração animada: durante a noite, oito funcionários de IA, um por área, preparam o trabalho e colocam oito itens em uma fila de aprovação. De manhã, uma pessoa aprova os itens, um por um. Nada é enviado antes da aprovação.</p>
+      <div class="sala rv" id="sala-painel" data-fase="noite">
+        <div class="sala-topo">
+          <span class="relogio mono" id="relogio" aria-hidden="true">21:00</span>
+          <span class="fase" id="fase" aria-hidden="true">Noite · eles preparam</span>
+          <span class="exemplo">demonstração</span>
+          <button class="pausa" id="pausa" type="button" aria-pressed="false">Pausar</button>
         </div>
-        <p>É esta a rotina que roda dentro da Singullar, e a que montamos na sua empresa.</p>
-      </div>
-
-      <div class="sistema" role="group" aria-label="Demonstração: rotina do funcionário e tela de aprovação">
-        <div class="barra-sis">
-          <span><b>Funcionário de operações</b> · reuniões, tarefas e acompanhamento</span>
-          <span class="vivo"><i aria-hidden="true"></i>Rotina diária</span>
-        </div>
-        <div class="sis-corpo">
-          <div class="linha">
-            <h3>O dia dele</h3>
-            <ol class="momentos" id="momentos"></ol>
-          </div>
-          <div class="fila">
-            <div class="fila-topo">
-              <h3 id="t-fila">Esperando você</h3>
-              <span class="contador" id="contador" aria-live="polite"></span>
-            </div>
-            <ul class="itens" id="itens" aria-labelledby="t-fila"></ul>
-            <p class="aviso-demo">Demonstração. Clique para ver como funciona a aprovação; nada aqui é enviado.</p>
+        <div class="sala-grade" aria-hidden="true">
+          <ul class="equipe" id="equipe"></ul>
+          <div class="fila-a">
+            <div class="fila-a-topo"><h3>Fila de aprovação</h3><span id="conta-fila">0 itens</span></div>
+            <ul id="fila"></ul>
           </div>
         </div>
+        <p class="sala-nota">Rotina simulada, com dados de exemplo. Não é um registro ao vivo.</p>
       </div>
     </div>
   </section>
 
-  <!-- A escala 6x1 -->
-  <section class="bloco" aria-labelledby="t-escala">
-    <div class="wrap dupla">
-      <div>
-        <span class="kicker">Por que agora</span>
-        <h2 id="t-escala" class="mt">A escala 6x1 acabou.</h2>
-      </div>
-      <div class="prose measure">
-        <p>Sua equipe vai ter menos horas; o trabalho, não. A emenda que encerra a escala 6x1 foi promulgada em outubro de 2026, e a conta chega para quem organiza a semana da empresa.</p>
-        <p>Um funcionário de IA prepara à noite e você aprova de manhã. Ele não substitui ninguém da sua equipe: fica com o trabalho que sobra quando as pessoas trabalham menos horas.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- O que você recebe -->
-  <section class="bloco" aria-labelledby="t-recebe">
+  <section class="bloco" id="regras" aria-labelledby="t-regras" style="padding-top:0">
     <div class="wrap">
-      <span class="kicker">O que você recebe</span>
-      <h2 id="t-recebe" class="mt">O que está pronto no dia 30.</h2>
-      <div class="entregas">
-        <article class="entrega maior">
-          <span class="dia30">Dia 30</span>
-          <div>
-            <h3>Um funcionário de IA rodando em uma área.</h3>
-            <p>Começamos por operações: reuniões, tarefas e acompanhamento. Ele entra no ar com cargo, mesa, rotina e chefe definidos, e testado na sua operação real.</p>
-          </div>
-        </article>
-        <article class="entrega">
-          <h3>A tela de aprovação.</h3>
-          <p>O lugar onde você vê tudo o que ele preparou e decide em um clique. Você continua sendo o único que libera qualquer coisa.</p>
-        </article>
-        <article class="entrega">
-          <h3>O mapa das próximas áreas.</h3>
-          <p>Onde mais um funcionário de IA cabe na sua empresa, em ordem: o que dá mais retorno com menos risco primeiro. Você decide se, quando e com quem seguir.</p>
-        </article>
+      <div class="cab">
+        <span class="pilula rv"><i aria-hidden="true"></i>As regras</span>
+        <h2 id="t-regras" class="rv">Três regras valem para todos.</h2>
       </div>
-      <div class="porque">
-        <h3>Por que operações primeiro</h3>
-        <p>É a área em que um erro custa pouco. Se o funcionário escrever uma ata errada, você corrige antes de mandar. Ninguém de fora vê. Nenhum dinheiro sai. É o lugar certo para você aprender a confiar nele antes de dar a ele trabalho mais sério.</p>
+      <div class="tres">
+        <article class="regra rv"><span class="mono">01</span><h3>Leem e propõem.</h3><p>Nenhum funcionário de IA envia, publica ou paga.</p></article>
+        <article class="regra rv d1"><span class="mono">02</span><h3>Cada um na sua mesa.</h3><p>O acesso é só ao app da própria área.</p></article>
+        <article class="regra rv d2"><span class="mono">03</span><h3>Uma pessoa aprova.</h3><p>Aprova, edita ou recusa. Só o aprovado sai.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- Como funciona -->
-  <section class="bloco" aria-labelledby="t-como">
-    <div class="wrap passos-grade">
-      <div>
-        <span class="kicker">Como funciona</span>
-        <h2 id="t-como" class="mt">Do formulário ao dia 30.</h2>
-      </div>
-      <ol class="passos">
-        <li class="passo"><h3>Você responde 5 perguntas.</h3><p>Elas vão para o nosso WhatsApp, já escritas.</p></li>
-        <li class="passo"><h3>Suas respostas são o primeiro trabalho do nosso funcionário de IA.</h3><p>Ele lê o que você escreveu e prepara o dossiê da sua empresa: onde a IA cabe, por onde começar e o que perguntar. O Acácio revisa e apresenta na conversa.</p></li>
-        <li class="passo"><h3>Conversa de 30 minutos com o Acácio.</h3><p>Sem custo. Vocês leem juntos as respostas. Se não fizer sentido para a sua empresa, você ouve isso na conversa.</p></li>
-        <li class="passo"><h3>Entrada como empresa fundadora.</h3><p>A implementação é individual, só com a sua empresa, e começa na data que combinarmos na conversa.</p></li>
-        <li class="passo"><h3>Trinta dias de implementação, com você aprovando cada etapa.</h3></li>
-        <li class="passo"><h3>Dia 30.</h3><p>O funcionário está rodando, ou você recebe o valor de volta.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Por que "fundadora", e o preço -->
-  <section class="bloco fundadora" aria-labelledby="t-fundadora">
+  <section class="bloco" id="cargos" aria-labelledby="t-cargos" style="padding-top:0">
     <div class="wrap">
-      <span class="kicker">Empresas Fundadoras</span>
-      <h2 id="t-fundadora" class="mt">A pergunta que você vai fazer: quem já fez isso com vocês?</h2>
-      <p class="resposta">Ninguém ainda. Fizemos em nós, e você entra como fundador.</p>
-      <div class="fund-grade">
-        <div class="prose">
-          <p>A Singullar roda com funcionários de IA todos os dias. Isso funciona. O que ainda não existe é uma empresa de fora com o mesmo trabalho pronto. As 10 empresas fundadoras vão ser as primeiras.</p>
-          <p>Por isso as fundadoras têm regras diferentes de tudo o que vier depois:</p>
-          <ul class="regras">
-            <li data-confirmar="motivo-vagas"><strong>São 10 vagas porque quem acompanha é o próprio Acácio.</strong> Não tem equipe de atendimento entre você e quem faz o trabalho.</li>
-            <li><strong>O valor é R$ 10 mil, à vista.</strong> Se a sua empresa seguir para o projeto completo, que fica em torno de R$ 100 mil, os R$ 10 mil são abatidos.</li>
-            <li><strong>O risco do "primeiro" fica com a gente.</strong> Por isso a garantia abaixo.</li>
-          </ul>
-          <p class="fecho-fund">Você não está pagando para ser cobaia. Está pagando para ter um funcionário rodando em 30 dias, com quem montou isso para si mesmo, na fase em que ele ainda tem tempo de olhar sua empresa de perto.</p>
-        </div>
-        <aside class="preco" aria-label="Resumo das Empresas Fundadoras">
-          <span class="rot">Empresas Fundadoras</span>
-          <p class="valor">R$ 10 mil<small>à vista</small></p>
-          <hr>
-          <dl>
-            <div><dt>Vagas</dt><dd>10 empresas</dd></div>
-            <div><dt>Início</dt><dd>Individual, na data combinada na conversa</dd></div>
-            <div><dt>Projeto completo</dt><dd>Em torno de R$ 100 mil, com os R$ 10 mil abatidos</dd></div>
-            <div><dt>Depois do dia 30</dt><dd>Manutenção de R$ 988 por mês, mais R$ 188 do servidor, em contrato anual. A assinatura da IA é contratada por você</dd></div>
-            <div><dt>Garantia</dt><dd>Rodando no dia 30, ou o dinheiro volta</dd></div>
-          </dl>
-        </aside>
+      <div class="cab">
+        <span class="pilula rv"><i aria-hidden="true"></i>Os cargos</span>
+        <h2 id="t-cargos" class="rv">Oito cargos. Nove apps.</h2>
+        <p class="rv">Cada funcionário de IA tem um cargo e trabalha dentro do app da sua área.</p>
       </div>
+      <ul class="cargos rv">
+        <li><b>Gerente de operações</b><span>Ata e Tarefas</span></li>
+        <li><b>Vendedor</b><span>CRM</span></li>
+        <li><b>Financeiro</b><span>Financeiro</span></li>
+        <li><b>Gestor de tráfego</b><span>Traqueamento</span></li>
+        <li><b>Chefe de marketing</b><span>Central de marketing</span></li>
+        <li><b>Sucesso do cliente</b><span>Painel da Escola</span></li>
+        <li><b>Jurídico</b><span>Jurídico</span></li>
+        <li><b>Gestor administrativo</b><span>Tecnologia</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- Garantia -->
-  <section class="bloco" aria-labelledby="t-garantia">
-    <div class="wrap">
-      <div class="garantia">
-        <span class="kicker">Garantia</span>
-        <h2 id="t-garantia" class="mt">Rodando no dia 30, ou o dinheiro volta.</h2>
-        <p class="lead-g">Se em 30 dias o funcionário de IA não estiver rodando na área combinada, devolvemos os R$ 10 mil.</p>
-        <p class="criterio"><span class="rot">"Rodando" quer dizer uma coisa que você consegue conferir sozinho</span>Ele executa a rotina combinada todos os dias úteis da última semana e você aprova o trabalho dele na tela.</p>
-        <p class="limite">Não prometemos faturamento, economia em reais nem horas devolvidas. Prometemos o que dá para ver funcionando.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Objeções -->
-  <section class="bloco" aria-labelledby="t-objecoes">
-    <div class="wrap obj-grade">
-      <div>
-        <span class="kicker">Antes de entrar</span>
-        <h2 id="t-objecoes" class="mt">O que donos de empresa perguntam antes de entrar.</h2>
-      </div>
-      <div class="objecoes">
-        <details>
-          <summary>"E se a IA errar e mandar algo errado para um cliente meu?"<span class="mais" aria-hidden="true"></span></summary>
-          <p>Ela não manda nada. Ela prepara e espera. Toda mensagem, publicação ou pagamento passa pelo seu clique. O pior erro possível na primeira área é um rascunho que você corrige.</p>
-        </details>
-        <details>
-          <summary>"Já tentei IA e não deu certo."<span class="mais" aria-hidden="true"></span></summary>
-          <p>Ótimo, isso entra na pergunta 4. O que travou da última vez é o nosso ponto de partida. Quase sempre travou porque não havia cargo, rotina ou chefe. É o que a gente monta.</p>
-        </details>
-        <details>
-          <summary>"Minha equipe não vai usar."<span class="mais" aria-hidden="true"></span></summary>
-          <p>Ela não precisa usar. O funcionário faz o trabalho; a equipe recebe a ata, a tarefa e a cobrança como já recebe hoje, só que sem ninguém ter que lembrar.</p>
-        </details>
-        <details>
-          <summary>"E se, depois dos 30 dias, eu não quiser o projeto completo?"<span class="mais" aria-hidden="true"></span></summary>
-          <p>Você não é obrigado a seguir. O funcionário é seu e continua trabalhando na área em que foi instalado, com a manutenção explicada na pergunta abaixo.</p>
-        </details>
-        <details>
-          <summary>"Tem custo depois dos R$ 10 mil?"<span class="mais" aria-hidden="true"></span></summary>
-          <p>Tem, e é melhor você saber agora. São duas coisas.</p>
-          <p><strong>A manutenção</strong> faz parte do serviço: R$ 988 por mês, mais R$ 188 por mês do servidor, em contrato anual pago mês a mês. Inclui suporte se o funcionário sair do ar e as atualizações dele, conforme a IA for ficando mais inteligente.</p>
-          <p><strong>A assinatura da IA</strong> é contratada por você, direto com o fornecedor. Fica no seu nome e sob o seu controle.</p>
-        </details>
-        <details>
-          <summary>"R$ 10 mil para uma área só?"<span class="mais" aria-hidden="true"></span></summary>
-          <p>São 30 dias de trabalho de quem opera a própria empresa assim, um funcionário que trabalha todo dia útil e o mapa do resto da empresa. E, se não estiver rodando, o valor volta.</p>
-        </details>
-        <details>
-          <summary>"Por que eu confiaria numa empresa nova?"<span class="mais" aria-hidden="true"></span></summary>
-          <p>Não precisa confiar na promessa. Precisa conferir no dia 30. A garantia existe para isso.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Formulário + Demonstração 2 -->
-  <section class="bloco" aria-labelledby="t-perguntas" id="perguntas">
-    <div class="wrap">
-      <span class="kicker">Formulário</span>
-      <h2 id="t-perguntas" class="mt">As 5 perguntas.</h2>
-      <p class="intro">Responda como falaria numa conversa. Não existe resposta certa; quanto mais concreta, melhor a conversa.</p>
-
-      <div class="form-grade">
-        <form id="form" novalidate>
-          <div class="campo">
-            <label for="q1"><span class="n">1.</span>O que a sua empresa faz, e para quem?</label>
-            <span class="ajuda" id="a1">Ex.: "distribuidora de peças para oficinas no interior de SP".</span>
-            <textarea id="q1" name="q1" aria-describedby="a1" required></textarea>
-          </div>
-
-          <fieldset class="campo" id="f-q2">
-            <legend><span class="n">2.</span>Quantas pessoas trabalham nela?</legend>
-            <div class="opcoes">
-              <label><input type="radio" name="q2" value="Até 20" required><span>Até 20</span></label>
-              <label><input type="radio" name="q2" value="De 21 a 50"><span>De 21 a 50</span></label>
-              <label><input type="radio" name="q2" value="De 51 a 150"><span>De 51 a 150</span></label>
-              <label><input type="radio" name="q2" value="De 151 a 300"><span>De 151 a 300</span></label>
-              <label><input type="radio" name="q2" value="Mais de 300"><span>Mais de 300</span></label>
-            </div>
-          </fieldset>
-
-          <div class="campo">
-            <label for="q3"><span class="n">3.</span>Qual trabalho da semana você mais queria tirar das costas da sua equipe (ou das suas)?</label>
-            <span class="ajuda" id="a3">Ex.: "fazer ata e cobrar o que foi combinado nas reuniões".</span>
-            <textarea id="q3" name="q3" aria-describedby="a3" required></textarea>
-          </div>
-
-          <div class="campo">
-            <label for="q4"><span class="n">4.</span>Já tentaram usar IA aí? O que aconteceu?</label>
-            <span class="ajuda" id="a4">Pode ser "nunca tentamos". Se tentaram, conte o que parou.</span>
-            <textarea id="q4" name="q4" aria-describedby="a4" required></textarea>
-          </div>
-
-          <fieldset class="campo" id="f-q5">
-            <legend><span class="n">5.</span>Quem decide um investimento como este?</legend>
-            <div class="opcoes">
-              <label><input type="radio" name="q5" value="Eu decido" required><span>Eu decido</span></label>
-              <label><input type="radio" name="q5" value="Eu e meus sócios"><span>Eu e meus sócios</span></label>
-              <label><input type="radio" name="q5" value="Outra pessoa decide"><span>Outra pessoa decide</span></label>
-            </div>
-          </fieldset>
-
-          <div class="dois">
-            <div class="campo">
-              <label for="nome">Seu nome</label>
-              <input type="text" id="nome" name="nome" autocomplete="name" required>
-            </div>
-            <div class="campo">
-              <label for="empresa">Nome da empresa</label>
-              <input type="text" id="empresa" name="empresa" autocomplete="organization" required>
-            </div>
-          </div>
-
-          <label class="concorda" for="ok">
-            <input type="checkbox" id="ok" name="ok" required>
-            <span>Concordo em enviar estas respostas à Singullar Group pelo WhatsApp e em ser contatado sobre esta conversa.</span>
-          </label>
-
-          <p class="erro" id="erro" role="alert" hidden>Falta responder alguma pergunta ou marcar a caixa de concordância.</p>
-
-          <div class="envio">
-            <button class="btn" type="submit">Enviar pelo WhatsApp
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <p>O WhatsApp abre com as suas respostas já escritas. Você confere e envia.</p>
-          </div>
-        </form>
-
-        <div class="previa-col">
-          <span class="kicker">Prévia ao vivo</span>
-          <div class="previa" role="region" aria-label="Prévia da mensagem que vai para o WhatsApp">
-            <div class="previa-cab">
-              <span class="avatar" aria-hidden="true">SG</span>
-              <div><b>Singullar Group</b><span>WhatsApp · (11) 93369-7685</span></div>
-            </div>
-            <div class="conversa">
-              <div class="balao" id="balao"></div>
-            </div>
-          </div>
-          <p class="legenda">Você vê exatamente o que vai ser enviado. Nada sai daqui sem o seu toque.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fecho -->
   <section class="fecho" aria-labelledby="t-fecho">
     <div class="wrap">
-      <h2 id="t-fecho">No dia 30, você vai saber.</h2>
-      <p>Ou um funcionário de IA está fazendo a ata, cobrando as tarefas e te esperando para aprovar, ou você recebe o dinheiro de volta. Não existe um terceiro resultado em que você fica rodando em círculos de novo.</p>
-      <p>São 10 empresas, cada uma com implementação individual.</p>
-      <a class="btn" href="#perguntas">Responder as 5 perguntas</a>
+      <h2 id="t-fecho" class="frase-grande rv">A IA nas empresas não é futuro: já tem empresa sendo operada por ela. <span>A Singullar é uma delas.</span></h2>
+      <a class="liga rv" href="/lp/">Como um funcionário de IA entra na sua empresa</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong>Privacidade.</strong> Esta página não guarda as suas respostas: elas vão direto da sua tela para o WhatsApp da Singullar Group, e só quando você envia a mensagem. Usamos os dados apenas para responder a esta avaliação. Para pedir a exclusão, escreva no mesmo WhatsApp.</p>
+    <p><strong>Privacidade.</strong> Esta página não coleta dados nem usa cookies.</p>
     <p class="contato">Singullar Group · WhatsApp (11) 93369-7685</p>
   </div>
 </footer>
 
 <script>
-/*
- * ROTINA da demonstração 1.
- * Molde aprovado pela copy, SEM horários nem quantidades: ainda não há registro real liberado.
- * Para trocar por um dia real: troque "momento" pelo horário do registro (ex.: "08:40"),
- * ajuste "acao" ao que aconteceu e apague o que não aconteceu.
- * status: "feito" = Feito sozinho · "aprovacao" = Esperando aprovação (entra na tela de aprovação).
- * "fila" e "detalhe" valem só para itens em aprovação: título e linha do item na tela.
- */
-const ROTINA = [
-  { momento: "Antes das reuniões", status: "feito",
-    acao: "Lê a pauta das reuniões do dia e monta a lista do que precisa ser decidido em cada uma." },
-  { momento: "Depois de cada reunião", status: "aprovacao",
-    acao: "Escreve a ata e transforma cada combinado em tarefa, com dono e prazo.",
-    fila: "Ata da reunião e tarefas", detalhe: "Cada combinado virou tarefa, com dono e prazo." },
-  { momento: "No meio da tarde", status: "aprovacao",
-    acao: "Confere as tarefas vencidas e prepara a mensagem de cobrança para cada responsável.",
-    fila: "Cobrança das tarefas vencidas", detalhe: "Uma mensagem para cada responsável." },
-  { momento: "No meio da tarde", status: "aprovacao",
-    acao: "Encontra no CRM os contatos sem resposta e escreve um rascunho de retorno para cada um.",
-    fila: "Retorno aos contatos sem resposta", detalhe: "Um rascunho para cada contato do CRM." },
-  { momento: "Fim do dia", status: "feito",
-    acao: "Fecha o dia com um resumo de uma tela: o que andou, o que travou, o que depende de você." }
-];
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const temaSistemaEscuro = window.matchMedia("(prefers-color-scheme: dark)");
 
-const ROTULO = {
-  feito: "Feito sozinho",
-  aprovacao: "Esperando aprovação",
-  editando: "Em edição",
-  aprovado: "Aprovado por você",
-  recusado: "Recusado por você"
-};
+  /* Tema: segue o sistema até a pessoa trocar (sem gravar nada) */
+  const escuroAgora = () => root.dataset.theme ? root.dataset.theme === "dark" : temaSistemaEscuro.matches;
+  const botaoTema = $("tema");
+  function rotuloTema() {
+    botaoTema.setAttribute("aria-label", escuroAgora() ? "Mudar para o tema claro" : "Mudar para o tema escuro");
+  }
+  botaoTema.addEventListener("click", () => { root.dataset.theme = escuroAgora() ? "light" : "dark"; rotuloTema(); });
+  temaSistemaEscuro.addEventListener("change", rotuloTema);
+  rotuloTema();
 
-const WHATSAPP = "5511933697685";
-const $ = (id) => document.getElementById(id);
+  /* Barra de progresso de leitura */
+  const barra = $("progresso");
+  let pedido = false;
+  function progresso() {
+    pedido = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    barra.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  }
+  window.addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(progresso); } }, { passive: true });
+  progresso();
 
-/* ---------- Demonstração 1: linha do tempo + tela de aprovação ---------- */
-(function rotina() {
-  const lista = $("momentos");
-  const itens = $("itens");
-  const estado = ROTINA.map((r) => r.status);
-  let grupo = null, ultimo = null;
-
-  ROTINA.forEach((r, i) => {
-    if (r.momento !== ultimo) {
-      grupo = document.createElement("li");
-      grupo.className = "momento";
-      const q = document.createElement("span");
-      q.className = "quando";
-      q.textContent = r.momento;
-      grupo.append(q, document.createElement("ol"));
-      lista.append(grupo);
-      ultimo = r.momento;
-    }
-    const li = document.createElement("li");
-    li.className = "acao-item";
-    li.id = "acao-" + i;
-    const p = document.createElement("p");
-    p.textContent = r.acao;
-    const tag = document.createElement("span");
-    tag.className = "estado";
-    li.append(p, tag);
-    grupo.querySelector("ol").append(li);
-
-    if (r.status === "aprovacao") {
-      const it = document.createElement("li");
-      it.className = "item";
-      it.id = "item-" + i;
-      it.innerHTML =
-        '<div class="item-topo"><h4></h4><span class="estado"></span></div>' +
-        '<p class="det"></p>' +
-        '<p class="nota-ed">Aqui você corrigiria o texto antes de aprovar.</p>' +
-        '<div class="bts"></div>';
-      it.querySelector("h4").textContent = r.fila;
-      it.querySelector(".det").textContent = r.detalhe;
-      itens.append(it);
-    }
-  });
-
-  function botao(txt, cls, rotulo, fn) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = cls;
-    b.textContent = txt;
-    b.setAttribute("aria-label", rotulo);
-    b.addEventListener("click", fn);
-    return b;
+  /* Revelação ao rolar */
+  if (!semMovimento && "IntersectionObserver" in window) {
+    root.classList.add("mov");
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    document.querySelectorAll(".rv").forEach((el) => io.observe(el));
   }
 
-  function desenhar(foco) {
-    ROTINA.forEach((r, i) => {
-      const e = estado[i];
-      const li = $("acao-" + i);
-      li.dataset.estado = e;
-      const t = li.querySelector(".estado");
-      t.dataset.e = e;
-      t.textContent = ROTULO[e];
+  /* ---------- A sala: rotina simulada, com dados de exemplo ---------- */
+  const EQUIPE = [
+    { sig: "OP", cargo: "Gerente de operações", app: "Ata e Tarefas", faz: "Escrevendo a ata da reunião de segunda", item: "Ata da reunião de segunda", det: "4 tarefas, cada uma com dono e prazo" },
+    { sig: "VD", cargo: "Vendedor", app: "CRM", faz: "Lendo as conversas paradas há 7 dias", item: "Retorno para 3 clientes", det: "Mensagens escritas, uma para cada um" },
+    { sig: "FN", cargo: "Financeiro", app: "Financeiro", faz: "Conferindo o que vence esta semana", item: "Cobrança de 2 boletos vencidos", det: "Texto pronto para cada cliente" },
+    { sig: "TR", cargo: "Gestor de tráfego", app: "Traqueamento", faz: "Lendo o resultado dos anúncios de ontem", item: "Pausar 1 anúncio caro", det: "Proposta com o motivo e os números" },
+    { sig: "MK", cargo: "Chefe de marketing", app: "Central de marketing", faz: "Montando a pauta da semana", item: "Pauta da semana", det: "5 conteúdos sugeridos" },
+    { sig: "SC", cargo: "Sucesso do cliente", app: "Painel da Escola", faz: "Procurando alunos sem acesso há 7 dias", item: "Mensagem para 6 alunos parados", det: "Um texto para cada aluno" },
+    { sig: "JR", cargo: "Jurídico", app: "Jurídico", faz: "Lendo os prazos da semana", item: "Resumo dos prazos da semana", det: "3 prazos, em ordem de data" },
+    { sig: "AD", cargo: "Gestor administrativo", app: "Tecnologia", faz: "Conferindo acessos e licenças", item: "Renovar 1 licença", det: "Vence em 10 dias" }
+  ];
+  const painel = $("sala-painel"), relogio = $("relogio"), fase = $("fase"), conta = $("conta-fila"), botaoPausa = $("pausa");
+  const ulEquipe = $("equipe"), ulFila = $("fila");
 
-      const it = $("item-" + i);
-      if (!it) return;
-      it.dataset.estado = e;
-      const te = it.querySelector(".estado");
-      te.dataset.e = e;
-      te.textContent = ROTULO[e];
-      const bts = it.querySelector(".bts");
-      bts.replaceChildren();
-      const nome = r.fila;
-      const mudar = (novo) => () => { estado[i] = novo; desenhar(i); };
-      if (e === "aprovacao" || e === "editando") {
-        const editando = e === "editando";
-        bts.append(
-          botao("Aprovar", "aprovar", "Aprovar: " + nome, mudar("aprovado")),
-          botao(editando ? "Fechar edição" : "Editar", "editar", (editando ? "Fechar edição: " : "Editar: ") + nome, mudar(editando ? "aprovacao" : "editando")),
-          botao("Recusar", "recusar", "Recusar: " + nome, mudar("recusado"))
-        );
-      } else {
-        bts.append(botao("Desfazer", "desfazer", "Desfazer: " + nome, mudar("aprovacao")));
-      }
-      if (foco === i) bts.querySelector("button").focus();
+  function cria(tag, classe, texto) {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto != null) el.textContent = texto;
+    return el;
+  }
+  const cartoes = [], itens = [];
+  EQUIPE.forEach((f) => {
+    const li = cria("li", "func");
+    li.dataset.s = "ocioso";
+    li.append(cria("span", "av mono", f.sig), cria("b", "", f.cargo), cria("small", "", f.app));
+    const faz = cria("p", "faz", "Aguardando a vez");
+    li.append(faz);
+    ulEquipe.append(li);
+    cartoes.push({ li, faz });
+
+    const it = cria("li", "it");
+    it.dataset.e = "vazio";
+    const tag = cria("span", "tag", "Esperando");
+    it.append(cria("h4", "", f.item), tag, cria("p", "", f.det));
+    ulFila.append(it);
+    itens.push({ it, tag });
+  });
+
+  const plural = (n, um, varios) => n + " " + (n === 1 ? um : varios);
+  const hora = (min) => {
+    const m = ((min % 1440) + 1440) % 1440;
+    return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  };
+
+  function zera() {
+    painel.dataset.fase = "noite";
+    fase.textContent = "Noite · eles preparam";
+    relogio.textContent = "21:00";
+    conta.textContent = "0 itens";
+    cartoes.forEach((c) => { c.li.dataset.s = "ocioso"; c.faz.textContent = "Aguardando a vez"; });
+    itens.forEach((x) => { x.it.dataset.e = "vazio"; x.tag.textContent = "Esperando"; });
+  }
+
+  /* Cada passo devolve quanto tempo esperar até o próximo */
+  const passos = [];
+  EQUIPE.forEach((f, i) => {
+    passos.push(() => { relogio.textContent = hora(21 * 60 + i * 40); cartoes[i].li.dataset.s = "trabalhando"; cartoes[i].faz.textContent = f.faz; return 1700; });
+    passos.push(() => {
+      cartoes[i].li.dataset.s = "pronto"; cartoes[i].faz.textContent = "Pronto. Deixou na fila.";
+      itens[i].it.dataset.e = "espera";
+      conta.textContent = plural(i + 1, "item esperando", "itens esperando");
+      return 550;
     });
-    const pend = estado.filter((e) => e === "aprovacao" || e === "editando").length;
-    $("contador").innerHTML = pend
-      ? "<b>" + pend + "</b> " + (pend === 1 ? "item" : "itens")
-      : "Tudo decidido";
+  });
+  passos.push(() => { painel.dataset.fase = "manha"; fase.textContent = "Manhã · uma pessoa aprova"; relogio.textContent = "07:30"; return 1500; });
+  EQUIPE.forEach((f, i) => {
+    passos.push(() => {
+      relogio.textContent = hora(7 * 60 + 31 + i);
+      itens[i].it.dataset.e = "aprovado"; itens[i].tag.textContent = "Aprovado";
+      conta.textContent = plural(i + 1, "aprovado", "aprovados") + " de " + EQUIPE.length;
+      return 700;
+    });
+  });
+  passos.push(() => { fase.textContent = "Só o aprovado saiu"; return 4200; });
+
+  let indice = 0, relogioPasso = null, pausado = false, visivel = false;
+  function anda() {
+    relogioPasso = null;
+    if (pausado || !visivel || document.hidden) return;
+    if (indice >= passos.length) { indice = 0; zera(); relogioPasso = setTimeout(anda, 900); return; }
+    const espera = passos[indice++]();
+    relogioPasso = setTimeout(anda, espera);
   }
-  desenhar();
+  function retoma() { if (!relogioPasso) relogioPasso = setTimeout(anda, 400); }
+  function para() { clearTimeout(relogioPasso); relogioPasso = null; }
+
+  if (semMovimento) {
+    /* Sem movimento: mostra a fila pronta, esperando a aprovação */
+    cartoes.forEach((c) => { c.li.dataset.s = "pronto"; c.faz.textContent = "Pronto. Deixou na fila."; });
+    itens.forEach((x) => { x.it.dataset.e = "espera"; });
+    painel.dataset.fase = "manha";
+    fase.textContent = "Manhã · uma pessoa aprova";
+    relogio.textContent = "07:30";
+    conta.textContent = EQUIPE.length + " itens esperando";
+    botaoPausa.hidden = true;
+  } else {
+    zera();
+    botaoPausa.addEventListener("click", () => {
+      pausado = !pausado;
+      botaoPausa.setAttribute("aria-pressed", String(pausado));
+      botaoPausa.textContent = pausado ? "Continuar" : "Pausar";
+      if (pausado) para(); else retoma();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entradas) => {
+        visivel = entradas[0].isIntersecting;
+        if (visivel) retoma(); else para();
+      }, { threshold: 0.15 }).observe(painel);
+    } else { visivel = true; retoma(); }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) para(); else if (visivel) retoma(); });
+  }
 })();
-
-/* ---------- Formulário + demonstração 2: a mensagem se escreve ao vivo ---------- */
-const form = $("form");
-const valor = (nome) => {
-  const el = form.elements[nome];
-  return el && typeof el.value === "string" ? el.value.trim() : "";
-};
-
-const ABERTURA = "Olá! Respondi as 5 perguntas do site da Singullar.";
-const LINHAS = [
-  ["Nome: ", "nome"],
-  ["Empresa: ", "empresa"],
-  ["1. O que a empresa faz e para quem: ", "q1"],
-  ["2. Pessoas: ", "q2"],
-  ["3. Trabalho que mais queria tirar das costas: ", "q3"],
-  ["4. IA, o que aconteceu: ", "q4"],
-  ["5. Quem decide: ", "q5"]
-];
-
-function mensagem() {
-  return [ABERTURA, ""].concat(LINHAS.map(([r, n]) => r + valor(n))).join("\n");
-}
-
-const balao = $("balao");
-function previa(ativo) {
-  balao.replaceChildren(ABERTURA + "\n\n");
-  LINHAS.forEach(([r, n], k) => {
-    const v = valor(n);
-    balao.append(r);
-    if (v) {
-      balao.append(v);
-    } else {
-      const s = document.createElement("span");
-      s.className = "vazio";
-      s.textContent = "…";
-      balao.append(s);
-    }
-    if (n === ativo) {
-      const c = document.createElement("span");
-      c.className = "cursor";
-      c.setAttribute("aria-hidden", "true");
-      balao.append(c);
-    }
-    if (k < LINHAS.length - 1) balao.append("\n");
-  });
-  const h = document.createElement("span");
-  h.className = "hora";
-  h.textContent = "ainda não enviado";
-  balao.append(h);
-}
-
-function validar(focar) {
-  const faltando = [];
-  ["q1", "q3", "q4", "nome", "empresa"].forEach((id) => {
-    const ok = !!valor(id);
-    $(id).setAttribute("aria-invalid", ok ? "false" : "true");
-    if (!ok) faltando.push($(id));
-  });
-  ["q2", "q5"].forEach((id) => {
-    const ok = !!valor(id);
-    const radios = form.querySelectorAll('input[name="' + id + '"]');
-    $("f-" + id).querySelector(".opcoes").classList.toggle("invalido", !ok);
-    radios.forEach((r) => r.setAttribute("aria-invalid", ok ? "false" : "true"));
-    if (!ok) faltando.push(radios[0]);
-  });
-  const ok = $("ok");
-  ok.setAttribute("aria-invalid", ok.checked ? "false" : "true");
-  if (!ok.checked) faltando.push(ok);
-
-  const falta = faltando.length > 0;
-  $("erro").hidden = !falta;
-  if (falta && focar) faltando[0].focus();
-  return !falta;
-}
-
-form.addEventListener("input", (e) => {
-  previa(e.target.name);
-  if (!$("erro").hidden) validar(false);
-});
-form.addEventListener("change", () => { if (!$("erro").hidden) validar(false); });
-form.addEventListener("focusin", (e) => previa(e.target.name));
-form.addEventListener("focusout", () => previa(null));
-previa(null);
-
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!validar(true)) return;
-  window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem());
-});
 </script>
 </body>
 </html>
