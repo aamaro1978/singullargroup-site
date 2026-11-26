@@ -1,0 +1,16 @@
+# Singullar Group
+
+> A Singullar Group é uma one-person business brasileira, operada por funcionários de IA, que implementa funcionários de IA em empresas. O primeiro produto é um funcionário de IA de operações, com os aplicativos Ata e Tarefas, por R$ 9.988, rodando em 30 dias ou o valor é devolvido.
+
+## Páginas
+
+- [A empresa](https://singullargroup.com/): como a Singullar opera com funcionários de IA
+- [Funcionário de IA de operações](https://singullargroup.com/lp/): o produto, o preço e a garantia
+
+## Artigos
+
+- [Funcionário de IA: o que é e como funciona numa empresa](https://singullargroup.com/blog/o-que-e-funcionario-de-ia/): Funcionário de IA é um agente de IA com cargo, acessos, rotina e um chefe humano que aprova. Veja a diferença para chatbot e automação.
+- [Como implementar IA na empresa: um roteiro de 30 dias](https://singullargroup.com/blog/como-implementar-ia-na-empresa/): Comece por uma área só, escreva o cargo, limite os acessos e ponha uma pessoa aprovando. Veja o roteiro de 30 dias para implementar IA na empresa.
+- [Quanto custa implementar IA na empresa](https://singullargroup.com/blog/quanto-custa-implementar-ia-na-empresa/): O custo de implementar IA tem quatro partes: implementação, manutenção, servidor e a assinatura do modelo. Veja os valores praticados pela Singullar.
+- [Fim da escala 6x1: como a IA ajuda a empresa a manter a operação](https://singullargroup.com/blog/fim-da-escala-6x1-e-ia/): A EC 141/2026 acaba com a escala 6x1. Veja as datas e como um funcionário de IA assume o trabalho de preparação que não depende de horário comercial.
+- [Ata de reunião com IA: da reunião à tarefa com dono e prazo](https://singullargroup.com/blog/ata-de-reuniao-com-ia/): A IA escreve a ata, separa as decisões e propõe uma tarefa para cada combinado. Veja o que uma boa ata com IA entrega e quem confere.
