@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Singullar Group | Empresa operada por funcionários de IA</title>
-<meta name="description" content="A Singullar Group é uma empresa de uma pessoa só, operada por funcionários de IA. Eles preparam o trabalho; uma pessoa aprova. Veja a rotina em uma demonstração.">
+<title>Singullar Group | One-person business com funcionários de IA</title>
+<meta name="description" content="A Singullar Group é uma one-person business: uma pessoa no comando e uma equipe de funcionários de IA. Eles preparam à noite. Ela aprova de manhã.">
 <link rel="canonical" href="https://singullargroup.com/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
@@ -13,8 +13,8 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Singullar Group">
 <meta property="og:url" content="https://singullargroup.com/">
-<meta property="og:title" content="Singullar Group | Empresa operada por funcionários de IA">
-<meta property="og:description" content="Uma empresa de uma pessoa só, operada por funcionários de IA. Eles preparam o trabalho; uma pessoa aprova.">
+<meta property="og:title" content="Singullar Group | One-person business com funcionários de IA">
+<meta property="og:description" content="Uma one-person business: uma pessoa no comando e uma equipe de funcionários de IA. Eles preparam o trabalho à noite. Ela aprova de manhã.">
 <meta name="twitter:card" content="summary">
 <style>
 /* Tokens da marca (os mesmos do painel). Tema: preferência do sistema; o alternador grava data-theme no <html>. */
@@ -220,7 +220,7 @@ section{scroll-margin-top:96px}
 /* Fecho */
 .fecho{padding:0 0 clamp(88px,12vw,152px);text-align:center}
 .fecho .frase-grande{margin-top:0}
-.fecho .liga{display:inline-block;margin-top:36px;font-weight:620;color:var(--acc-ink);text-underline-offset:4px}
+.fecho .btn{margin-top:36px;white-space:normal;text-align:center;line-height:1.3}
 footer{border-top:1px solid var(--line);padding:36px 0 48px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px 48px;align-items:end}
 footer p{font-size:14px;color:var(--mut);max-width:70ch;line-height:1.6}
@@ -233,6 +233,7 @@ footer .contato{text-align:right}
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
 </style>
+<script src="/cookies.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -260,7 +261,7 @@ footer .contato{text-align:right}
     <div class="wrap">
       <p class="faixa">Singullar Group <span aria-hidden="true">·</span> one-person business</p>
       <h1 id="titulo">Uma pessoa. Uma equipe de <span class="destaque">funcionários de IA</span>.</h1>
-      <p class="sub"><span>Eles preparam o trabalho de cada área, à noite.</span><span>Uma pessoa aprova de manhã.</span></p>
+      <p class="sub"><span>À noite, eles preparam o trabalho de cada área.</span><span>De manhã, uma pessoa aprova.</span></p>
       <div class="acoes">
         <a class="btn" href="#sala">Ver a equipe trabalhando
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12m0 0-5-5m5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -274,13 +275,13 @@ footer .contato{text-align:right}
       <div class="cab">
         <span class="pilula rv"><i aria-hidden="true"></i>Demonstração</span>
         <h2 id="t-sala" class="rv">Uma noite na Singullar.</h2>
-        <p class="rv">Cada funcionário de IA prepara o trabalho da sua área e deixa na fila. De manhã, uma pessoa aprova.</p>
+        <p class="rv">Às 21h, cada funcionário de IA prepara o trabalho da sua área e deixa na fila. Às 7h30, uma pessoa aprova.</p>
       </div>
-      <p class="sr">Demonstração animada: durante a noite, oito funcionários de IA, um por área, preparam o trabalho e colocam oito itens em uma fila de aprovação. De manhã, uma pessoa aprova os itens, um por um. Nada é enviado antes da aprovação.</p>
+      <p class="sr">Demonstração animada: a partir das 21h, oito funcionários de IA, um por área, preparam o trabalho e colocam oito itens em uma fila de aprovação. Às 7h30, uma pessoa aprova os itens, um por um. Nada sai antes da aprovação.</p>
       <div class="sala rv" id="sala-painel" data-fase="noite">
         <div class="sala-topo">
           <span class="relogio mono" id="relogio" aria-hidden="true">21:00</span>
-          <span class="fase" id="fase" aria-hidden="true">Noite · eles preparam</span>
+          <span class="fase" id="fase" aria-hidden="true">Noite · a equipe prepara</span>
           <span class="exemplo">demonstração</span>
           <button class="pausa" id="pausa" type="button" aria-pressed="false">Pausar</button>
         </div>
@@ -300,11 +301,11 @@ footer .contato{text-align:right}
     <div class="wrap">
       <div class="cab">
         <span class="pilula rv"><i aria-hidden="true"></i>As regras</span>
-        <h2 id="t-regras" class="rv">Três regras valem para todos.</h2>
+        <h2 id="t-regras" class="rv">Três regras. Nenhuma exceção.</h2>
       </div>
       <div class="tres">
         <article class="regra rv"><span class="mono">01</span><h3>Leem e propõem.</h3><p>Nenhum funcionário de IA envia, publica ou paga.</p></article>
-        <article class="regra rv d1"><span class="mono">02</span><h3>Cada um na sua mesa.</h3><p>O acesso é só ao app da própria área.</p></article>
+        <article class="regra rv d1"><span class="mono">02</span><h3>Cada um na sua mesa.</h3><p>Cada um só acessa o app da própria área.</p></article>
         <article class="regra rv d2"><span class="mono">03</span><h3>Uma pessoa aprova.</h3><p>Aprova, edita ou recusa. Só o aprovado sai.</p></article>
       </div>
     </div>
@@ -315,7 +316,7 @@ footer .contato{text-align:right}
       <div class="cab">
         <span class="pilula rv"><i aria-hidden="true"></i>Os cargos</span>
         <h2 id="t-cargos" class="rv">Oito cargos. Nove apps.</h2>
-        <p class="rv">Cada funcionário de IA tem um cargo e trabalha dentro do app da sua área.</p>
+        <p class="rv">Cada funcionário de IA tem um cargo, um app e uma pessoa que aprova o trabalho.</p>
       </div>
       <ul class="cargos rv">
         <li><b>Gerente de operações</b><span>Ata e Tarefas</span></li>
@@ -332,15 +333,15 @@ footer .contato{text-align:right}
 
   <section class="fecho" aria-labelledby="t-fecho">
     <div class="wrap">
-      <h2 id="t-fecho" class="frase-grande rv">A IA nas empresas não é futuro: já tem empresa sendo operada por ela. <span>A Singullar é uma delas.</span></h2>
-      <a class="liga rv" href="/lp/">Como um funcionário de IA entra na sua empresa</a>
+      <h2 id="t-fecho" class="frase-grande rv">Empresa operada por funcionários de IA não é futuro. <span>É uma <b style="white-space:nowrap;font-weight:inherit">terça-feira</b> comum na Singullar.</span></h2>
+      <a class="btn rv" href="/lp/">Seu primeiro funcionário de IA começa por aqui</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong>Privacidade.</strong> Esta página não coleta dados nem usa cookies.</p>
+    <p><strong>Privacidade.</strong> Esta página não coleta dados nem guarda nada no seu aparelho.</p>
     <p class="contato"><a href="/blog/">Blog</a> · Singullar Group · WhatsApp (11) 93369-7685</p>
   </div>
 </footer>
@@ -387,12 +388,12 @@ footer .contato{text-align:right}
   const EQUIPE = [
     { sig: "OP", cargo: "Gerente de operações", app: "Ata e Tarefas", faz: "Escrevendo a ata da reunião de segunda", item: "Ata da reunião de segunda", det: "4 tarefas, cada uma com dono e prazo" },
     { sig: "VD", cargo: "Vendedor", app: "CRM", faz: "Lendo as conversas paradas há 7 dias", item: "Retorno para 3 clientes", det: "Mensagens escritas, uma para cada um" },
-    { sig: "FN", cargo: "Financeiro", app: "Financeiro", faz: "Conferindo o que vence esta semana", item: "Cobrança de 2 boletos vencidos", det: "Texto pronto para cada cliente" },
-    { sig: "TR", cargo: "Gestor de tráfego", app: "Traqueamento", faz: "Lendo o resultado dos anúncios de ontem", item: "Pausar 1 anúncio caro", det: "Proposta com o motivo e os números" },
+    { sig: "FN", cargo: "Financeiro", app: "Financeiro", faz: "Conferindo o que venceu e não foi pago", item: "Cobrança de 2 boletos vencidos", det: "Texto pronto para cada cliente" },
+    { sig: "TR", cargo: "Gestor de tráfego", app: "Traqueamento", faz: "Lendo o resultado dos anúncios de ontem", item: "Pausa de 1 anúncio caro", det: "Proposta com o motivo e os números" },
     { sig: "MK", cargo: "Chefe de marketing", app: "Central de marketing", faz: "Montando a pauta da semana", item: "Pauta da semana", det: "5 conteúdos sugeridos" },
-    { sig: "SC", cargo: "Sucesso do cliente", app: "Painel da Escola", faz: "Procurando alunos sem acesso há 7 dias", item: "Mensagem para 6 alunos parados", det: "Um texto para cada aluno" },
+    { sig: "SC", cargo: "Sucesso do cliente", app: "Painel da Escola", faz: "Procurando alunos que não entram há 15 dias", item: "Mensagem para 6 alunos parados", det: "Um texto para cada aluno" },
     { sig: "JR", cargo: "Jurídico", app: "Jurídico", faz: "Lendo os prazos da semana", item: "Resumo dos prazos da semana", det: "3 prazos, em ordem de data" },
-    { sig: "AD", cargo: "Gestor administrativo", app: "Tecnologia", faz: "Conferindo acessos e licenças", item: "Renovar 1 licença", det: "Vence em 10 dias" }
+    { sig: "AD", cargo: "Gestor administrativo", app: "Tecnologia", faz: "Conferindo acessos e licenças", item: "Licença a renovar", det: "Vence em 10 dias" }
   ];
   const painel = $("sala-painel"), relogio = $("relogio"), fase = $("fase"), conta = $("conta-fila"), botaoPausa = $("pausa");
   const ulEquipe = $("equipe"), ulFila = $("fila");
@@ -429,7 +430,7 @@ footer .contato{text-align:right}
 
   function zera() {
     painel.dataset.fase = "noite";
-    fase.textContent = "Noite · eles preparam";
+    fase.textContent = "Noite · a equipe prepara";
     relogio.textContent = "21:00";
     conta.textContent = "0 itens";
     cartoes.forEach((c) => { c.li.dataset.s = "ocioso"; c.faz.textContent = "Aguardando a vez"; });
