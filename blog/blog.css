@@ -1,6 +1,6 @@
 /* Tokens da marca (os mesmos do painel). Tema: preferência do sistema; o alternador grava data-theme no <html>. */
 :root{
-  --bg:#f4f3ef; --card:#ffffff; --tx:#16171a; --mut:#6a6d75; --line:#e1dfd8;
+  --bg:#f4f3ef; --card:#ffffff; --tx:#16171a; --mut:#5f626a; --line:#e1dfd8;
   --acc:#4b3df2; --acc2:#16b8a6; --acc-tx:#ffffff;
   --glass:rgba(255,255,255,.72); --shadow:0 18px 40px -22px rgba(40,30,120,.35);
   --acc-ink:#4b3df2; --ok-ink:#0b7a6d; --ok-soft:rgba(22,184,166,.14); --acc-soft:rgba(75,61,242,.09);
@@ -10,7 +10,7 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0b0c10; --card:#14151b; --tx:#f1f2f5; --mut:#9a9da8; --line:#262831;
+    --bg:#0b0c10; --card:#14151b; --tx:#f1f2f5; --mut:#a3a6b0; --line:#262831;
     --acc:#8b82ff; --acc2:#3ee0cb; --acc-tx:#0b0c10;
     --glass:rgba(20,21,27,.72); --shadow:0 18px 40px -22px rgba(0,0,0,.8);
     --acc-ink:#a49dff; --ok-ink:#3ee0cb; --ok-soft:rgba(62,224,203,.12); --acc-soft:rgba(139,130,255,.13);
@@ -20,7 +20,7 @@
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0b0c10; --card:#14151b; --tx:#f1f2f5; --mut:#9a9da8; --line:#262831;
+  --bg:#0b0c10; --card:#14151b; --tx:#f1f2f5; --mut:#a3a6b0; --line:#262831;
   --acc:#8b82ff; --acc2:#3ee0cb; --acc-tx:#0b0c10;
   --glass:rgba(20,21,27,.72); --shadow:0 18px 40px -22px rgba(0,0,0,.8);
   --acc-ink:#a49dff; --ok-ink:#3ee0cb; --ok-soft:rgba(62,224,203,.12); --acc-soft:rgba(139,130,255,.13);
@@ -49,6 +49,8 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 @media (max-width:560px){.wrap{padding:0 16px}}
 section{scroll-margin-top:96px}
+.link-int{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:15px;font-weight:600;color:var(--acc-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.link-int:hover{text-decoration-thickness:2px}
 
 /* Progresso de leitura e menu em pílula */
 .progresso{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;transform-origin:0 50%;transform:scaleX(0);
@@ -60,12 +62,11 @@ section{scroll-margin-top:96px}
 .logo{display:flex;align-items:flex-end;gap:7px;text-decoration:none;flex:none}
 /* Logo original do dono: só recortamos a margem em branco, com escala uniforme (nada é esticado). */
 .sg-logo{width:140px;aspect-ratio:650/220;overflow:hidden;flex:none}
-.sg-logo img{display:block;width:157.54%;height:auto;margin-left:-29.23%;margin-top:-26.15%}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sg-logo img{filter:invert(1)}}
-:root[data-theme="dark"] .sg-logo img{filter:invert(1)}
+.sg-logo svg{display:block;width:157.54%;height:auto;aspect-ratio:1408/768;margin-left:-29.23%;margin-top:-26.15%;fill:var(--tx)}
+.sg-logo .sg-ll{fill:var(--acc)}
 .sg-group{font-size:11px;font-weight:300;letter-spacing:.34em;text-transform:uppercase;line-height:1;margin-bottom:10px;color:var(--mut)}
 .menu .sg-logo{width:104px}
-.menu .sg-group{font-size:9.5px;margin-bottom:7px}
+.menu .sg-group{font-size:10px;margin-bottom:7px}
 .menu nav{margin-left:auto}
 .menu nav ul{list-style:none;display:flex;gap:2px;margin:0;padding:0}
 .menu nav a{display:block;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:550;color:var(--mut);text-decoration:none}
@@ -79,16 +80,16 @@ section{scroll-margin-top:96px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tema .sol{display:none}:root:not([data-theme="light"]) .tema .lua{display:block}}
 .menu .btn{padding:10px 16px;font-size:14px;border-radius:999px}
 @media (max-width:900px){.menu nav{display:none}.menu .tema{margin-left:auto}}
-@media (max-width:520px){.menu .btn{display:none}}
+@media (max-width:620px){.menu .btn{display:none}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:14px;border:0;cursor:pointer;
-  font-size:16px;font-weight:650;text-decoration:none;color:var(--acc-tx);white-space:nowrap;
+  font-size:16px;font-weight:650;text-decoration:none;color:var(--acc-tx);white-space:nowrap;min-height:48px;
   background:linear-gradient(135deg,var(--acc),color-mix(in srgb, var(--acc) 72%, var(--acc2)));
   box-shadow:0 12px 26px -12px var(--acc);transition:transform .14s, box-shadow .14s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -12px var(--acc)}
 .btn svg{width:18px;height:18px;flex:none}
-.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--line);box-shadow:none}
-.btn.sec:hover{border-color:color-mix(in srgb, var(--tx) 35%, var(--line))}
+.btn.grande{padding:18px 30px;font-size:17px;border-radius:16px}
+
 
 /* Blog */
 main{padding-top:clamp(120px,16vw,160px)}
