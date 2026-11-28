@@ -1,5 +1,5 @@
 /* Aviso de cookies e etiquetas de medição da Singullar Group.
-   Nada é carregado antes de a pessoa aceitar. Sem nenhum ID preenchido abaixo, este arquivo não faz nada. */
+   Nada é carregado antes de a pessoa aceitar. As etiquetas de anúncio só entram com ID preenchido abaixo e depois do aceite. */
 (function () {
   "use strict";
 
@@ -10,9 +10,12 @@
     metaPixel: ""   // ID numérico do pixel da Meta (Facebook e Instagram)
   };
 
+  // O script do Traqueamento (medição própria) está nas páginas e lê a escolha gravada na chave abaixo.
+  var TRAQUEAMENTO = true;
+
   var CHAVE = "cookie-consent";
   var previa = /[?&]cookies=previa\b/.test(location.search); // só mostra o aviso, para conferir o visual
-  if (!IDS.googleAds && !IDS.ga4 && !IDS.metaPixel && !previa) return;
+  if (!IDS.googleAds && !IDS.ga4 && !IDS.metaPixel && !TRAQUEAMENTO && !previa) return;
 
   function ler() {
     try { return JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { return null; }
