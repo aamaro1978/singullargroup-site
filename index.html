@@ -228,6 +228,38 @@ footer strong{color:var(--tx)}
 footer .contato{text-align:right}
 @media (max-width:760px){footer .wrap{grid-template-columns:1fr}footer .contato{text-align:left}}
 
+/* Formulário de contato: abre no botão que leva para a /lp/ (mesmo visual do formulário da /lp/) */
+dialog#painel-contato{border:0;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);border-radius:26px;background:var(--bg);color:var(--tx);box-shadow:0 40px 100px -30px rgba(0,0,0,.6)}
+dialog#painel-contato::backdrop{background:rgba(5,6,8,.55);backdrop-filter:blur(4px)}
+.pf-cab{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.pf-cab b{font-size:15px}
+.fechar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:20px;line-height:1}
+.pf-corpo{padding:clamp(18px,3vw,32px)}
+.pf-corpo h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.1;letter-spacing:-.03em;font-weight:740}
+.pf-corpo > p{margin-top:10px;color:var(--mut);font-size:16px}
+.form-contato{display:grid;gap:20px;margin-top:24px}
+.campo{display:flex;flex-direction:column;gap:8px;min-width:0}
+.campo > label{font-weight:650;font-size:1.02rem;line-height:1.4}
+.ajuda{font-size:14px;color:var(--mut);line-height:1.45}
+.form-contato input[type=text],.form-contato input[type=email],.form-contato input[type=tel]{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.form-contato input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent)}
+.form-contato input[aria-invalid="true"]{border-color:var(--bad-ink)}
+.erro-campo{margin:0;font-size:14px;font-weight:600;color:var(--bad-ink)}
+.erro-campo[hidden]{display:none}
+.concorda{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mut);line-height:1.5;cursor:pointer}
+.concorda input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}
+.concorda input[aria-invalid="true"]{outline:2px solid var(--bad-ink);outline-offset:2px}
+.priv-form{margin:0;font-size:13.5px;color:var(--mut);line-height:1.55;padding:12px 14px;border-radius:12px;background:var(--sunk)}
+.priv-form strong{color:var(--tx)}
+.envio{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.envio .btn{white-space:normal;text-align:center}
+.envio .btn[aria-disabled="true"]{opacity:.7;cursor:progress}
+@media (max-width:560px){
+  dialog#painel-contato{width:100%;max-width:100%;max-height:100%;height:100%;margin:0;border-radius:0}
+  dialog#painel-contato .pf-cab{padding:10px 16px}
+  .pf-corpo{padding:16px 16px 24px}
+}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -335,10 +367,54 @@ footer .contato{text-align:right}
   <section class="fecho" aria-labelledby="t-fecho">
     <div class="wrap">
       <h2 id="t-fecho" class="frase-grande rv">Empresa operada por funcionários de IA não é futuro. <span>É uma <b style="white-space:nowrap;font-weight:inherit">terça-feira</b> qualquer na Singullar.</span></h2>
-      <a class="btn rv" href="/lp/">Seu primeiro funcionário de IA começa por aqui</a>
+      <a class="btn rv" href="/lp/" data-contato aria-haspopup="dialog">Seu primeiro funcionário de IA começa por aqui</a>
     </div>
   </section>
 </main>
+
+<!-- Formulário de contato: abre no botão que leva para a /lp/. Só segue com nome, e-mail, telefone e o aceite. -->
+<dialog id="painel-contato" aria-labelledby="t-contato" aria-describedby="d-contato">
+  <div class="pf-cab"><b>Antes de seguir</b><button class="fechar" type="button" id="fechar-contato" aria-label="Fechar">×</button></div>
+  <div class="pf-corpo">
+    <h2 id="t-contato">Deixe o seu contato.</h2>
+    <p id="d-contato">Usamos o seu contato para falar com você sobre o funcionário de IA da Singullar.</p>
+    <form class="form-contato" id="form-contato" name="contato" method="dialog">
+      <div class="campo">
+        <label for="contato-nome">Seu nome</label>
+        <span class="ajuda" id="contato-nome-ajuda">Como você quer ser chamado.</span>
+        <input type="text" id="contato-nome" name="nome" autocomplete="name" required maxlength="120"
+          data-valida="nome" data-msg-vazio="Escreva o seu nome." aria-describedby="contato-nome-ajuda contato-nome-erro">
+        <p class="erro-campo" id="contato-nome-erro" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="contato-email">E-mail</label>
+        <span class="ajuda" id="contato-email-ajuda">O e-mail que você mais lê.</span>
+        <input type="email" id="contato-email" name="email" autocomplete="email" inputmode="email" required maxlength="200"
+          data-valida="email" data-msg-vazio="Escreva o seu e-mail." aria-describedby="contato-email-ajuda contato-email-erro">
+        <p class="erro-campo" id="contato-email-erro" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="contato-telefone">Telefone com DDD</label>
+        <span class="ajuda" id="contato-telefone-ajuda">De preferência o seu WhatsApp. Exemplo: (11) 98765-4321.</span>
+        <input type="tel" id="contato-telefone" name="telefone" autocomplete="tel" inputmode="tel" required maxlength="20"
+          data-valida="telefone" data-msg-vazio="Escreva o seu telefone com DDD." aria-describedby="contato-telefone-ajuda contato-telefone-erro">
+        <p class="erro-campo" id="contato-telefone-erro" hidden></p>
+      </div>
+      <div class="campo">
+        <label class="concorda" for="contato-aceite">
+          <input type="checkbox" id="contato-aceite" name="aceite" required data-valida="aceite"
+            data-msg-vazio="Marque a concordância para seguir." aria-describedby="contato-aceite-erro contato-priv">
+          <span>Concordo em receber mensagens da Singullar Group, por WhatsApp e por e-mail, sobre o funcionário de IA.</span>
+        </label>
+        <p class="erro-campo" id="contato-aceite-erro" hidden></p>
+      </div>
+      <p class="priv-form" id="contato-priv"><strong>Privacidade.</strong> Para pedir a exclusão, escreva no WhatsApp (11) 93369-7685. <a href="/privacidade/">Privacidade e cookies</a></p>
+      <div class="envio">
+        <button class="btn" type="submit" id="contato-enviar">Continuar</button>
+      </div>
+    </form>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -496,6 +572,87 @@ footer .contato{text-align:right}
     } else { visivel = true; retoma(); }
     document.addEventListener("visibilitychange", () => { if (document.hidden) para(); else if (visivel) retoma(); });
   }
+})();
+</script>
+<script src="/captacao.js"></script>
+<script>
+/* Contato antes da /lp/: todo link desta página para a /lp/ abre o formulário primeiro.
+   O Traqueamento lê o formulário no evento "submit" (que só acontece com os dados válidos) e emite o Lead;
+   depois a página guarda o contato nesta aba e segue para a /lp/. */
+(function () {
+  "use strict";
+  const C = window.SGContato;
+  const painel = document.getElementById("painel-contato");
+  const form = document.getElementById("form-contato");
+  /* Sem suporte a <dialog>: o link segue direto e a /lp/ pede o contato no formulário dela. */
+  if (!C || !painel || !form || typeof painel.showModal !== "function") return;
+  const botao = document.getElementById("contato-enviar");
+  const campos = form.elements;
+  const validacao = C.preparar(form, (primeiro) => { if (primeiro) primeiro.focus(); });
+  let destino = "/lp/", voltar = null, esperando = false, esperou = false, tentativa = 0;
+
+  function botaoLivre() {
+    esperando = false;
+    botao.removeAttribute("aria-disabled");
+    botao.textContent = "Continuar";
+  }
+  function abrir(href) {
+    destino = href;
+    voltar = document.activeElement;
+    esperou = false;
+    botaoLivre();
+    painel.showModal();
+    campos.nome.focus();
+  }
+  function fechar() { if (painel.open) painel.close(); }
+  /* Fechar (Esc, × ou fora) cancela a espera em andamento: nada leva a pessoa à /lp/ depois. */
+  painel.addEventListener("close", () => {
+    tentativa++;
+    botaoLivre();
+    if (voltar) voltar.focus();
+  });
+  document.getElementById("fechar-contato").addEventListener("click", fechar);
+  painel.addEventListener("click", (e) => { if (e.target === painel) fechar(); });
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    let url;
+    try { url = new URL(a.href, location.href); } catch (x) { return; }
+    if (url.origin !== location.origin || !/^\/lp\/?$/.test(url.pathname)) return;
+    if (C.ler()) return; /* contato já dado nesta aba: segue direto */
+    e.preventDefault();
+    abrir(url.pathname + url.search + url.hash);
+  });
+
+  function seguir() {
+    C.guardar({
+      nome: campos.nome.value.trim().slice(0, 120),
+      email: campos.email.value.trim(),
+      telefone: C.telefoneGuardado(campos.telefone.value),
+      /* true quando o Traqueamento já estava na página no envio (ele leu o formulário). */
+      ouvido: C.rastreioPronto()
+    });
+    window.location.href = destino;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (esperando || !form.checkValidity()) return;
+    if (C.rastreioPronto() || esperou || typeof form.requestSubmit !== "function") { seguir(); return; }
+    /* O script do Traqueamento ainda está carregando: espera até 2,5 s e envia de novo, para ele ler o formulário. */
+    esperando = true;
+    esperou = true;
+    const esta = tentativa;
+    botao.setAttribute("aria-disabled", "true");
+    botao.textContent = "Enviando…";
+    C.esperarRastreio(2500, (pronto) => {
+      if (esta !== tentativa || !painel.open) return; /* a pessoa fechou o formulário */
+      esperando = false;
+      if (pronto) form.requestSubmit(); else seguir();
+    });
+  });
+  validacao.sincronizar();
 })();
 </script>
 </body>

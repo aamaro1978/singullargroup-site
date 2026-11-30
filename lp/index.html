@@ -508,10 +508,16 @@ form{display:flex;flex-direction:column;gap:24px;background:var(--card);border:1
 .campo legend{margin-bottom:4px}
 .campo .n{color:var(--mut);margin-right:.4em}
 .ajuda{font-size:14px;color:var(--mut);line-height:1.45}
-input[type=text],textarea{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+input[type=text],input[type=email],input[type=tel],textarea{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
 textarea{min-height:84px;resize:vertical;line-height:1.5}
-input[type=text]:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent)}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent)}
 input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad-ink)}
+.erro-campo{margin:0;font-size:14px;font-weight:600;color:var(--bad-ink)}
+.erro-campo[hidden]{display:none}
+.contato-salvo{margin:0;font-size:15px;color:var(--mut);line-height:1.5;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.contato-salvo b{color:var(--tx);font-weight:620;overflow-wrap:anywhere}
+.contato-salvo button{font:inherit;font-weight:620;color:var(--acc-ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.contato-salvo[hidden]{display:none}
 .opcoes{display:flex;flex-wrap:wrap;gap:8px}
 .opcoes label{position:relative}
 .opcoes input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
@@ -533,6 +539,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad-
 .erro[hidden],.ok-previa[hidden]{display:none}
 .envio{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .envio p{font-size:14.5px;color:var(--mut)}
+.envio [hidden]{display:none !important}
 .previa-col{position:sticky;top:80px;min-width:0}
 .previa{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .previa-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--glass)}
@@ -1117,6 +1124,7 @@ mark.pend{display:inline;background:var(--pend-soft);color:var(--pend-ink);font-
         <details><summary>Por que a manutenção começa com R$&nbsp;5,00?<span class="mais" aria-hidden="true"></span></summary><p>R$&nbsp;5,00 é o valor mínimo que a plataforma de pagamento aceita para abrir uma cobrança mensal. Com ele, a manutenção fica contratada no ato da compra. As 12 mensalidades de R$&nbsp;988 seguem no cartão, sem outra cobrança para você aprovar.</p></details>
       </div>
       <p class="conversar rv"><button type="button" id="abrir-form" aria-haspopup="dialog">Prefere conversar antes? Responda 5 perguntas.</button></p>
+      <noscript><p class="conversar">As 5 perguntas precisam do JavaScript ligado. Sem ele, fale direto no <a href="https://wa.me/5511933697685">WhatsApp (11) 93369-7685</a>.</p></noscript>
     </div>
   </section>
 
@@ -1143,7 +1151,7 @@ mark.pend{display:inline;background:var(--pend-soft);color:var(--pend-ink);font-
 
 <footer>
   <div class="wrap">
-    <p><strong>Privacidade.</strong> Esta página não guarda as suas respostas: elas vão direto da sua tela para o WhatsApp da Singullar Group, e só quando você envia a mensagem. Usamos os dados apenas para responder a esta avaliação. Para pedir a exclusão, escreva no mesmo WhatsApp. Medimos as visitas para saber de onde elas vêm. Cookies de anúncio, só com o seu aceite. <a href="/privacidade/">Privacidade e cookies</a> · <a href="#" data-cookies>Rever a escolha de cookies</a></p>
+    <p><strong>Privacidade.</strong> Esta página não guarda as suas respostas: elas vão direto da sua tela para o WhatsApp da Singullar Group, e só quando você envia a mensagem. Usamos os dados para responder a esta avaliação. Para pedir a exclusão, escreva no mesmo WhatsApp. Medimos as visitas para saber de onde elas vêm. Cookies de anúncio, só com o seu aceite. <a href="/privacidade/">Privacidade e cookies</a> · <a href="#" data-cookies>Rever a escolha de cookies</a></p>
     <p class="contato">Singullar Group · WhatsApp (11) 93369-7685</p>
   </div>
 </footer>
@@ -1182,11 +1190,12 @@ mark.pend{display:inline;background:var(--pend-soft);color:var(--pend-ink);font-
       <p>Um funcionário de IA da Singullar lê as suas respostas e prepara um dossiê da sua empresa. O Acácio apresenta esse dossiê numa conversa de 30 minutos, sem custo.</p>
     </div>
     <div class="form-grade">
-      <form id="form" novalidate>
+      <noscript><p class="priv-form">Este formulário precisa do JavaScript ligado. Sem ele, fale direto no <a href="https://wa.me/5511933697685">WhatsApp (11) 93369-7685</a>.</p></noscript>
+      <form id="form" method="post">
         <div class="campo">
           <label for="q1"><span class="n">1.</span>O que a sua empresa faz, e para quem?</label>
           <span class="ajuda" id="a1">Exemplo: "distribuidora de peças para oficinas no interior de SP".</span>
-          <textarea id="q1" name="q1" aria-describedby="a1" required></textarea>
+          <textarea id="q1" name="q1" aria-describedby="a1" required data-valida="texto"></textarea>
         </div>
         <fieldset class="campo" id="f-q2">
           <legend><span class="n">2.</span>Quantas pessoas trabalham nela?</legend>
@@ -1201,12 +1210,12 @@ mark.pend{display:inline;background:var(--pend-soft);color:var(--pend-ink);font-
         <div class="campo">
           <label for="q3"><span class="n">3.</span>Que trabalho da semana você mais queria tirar das costas da equipe?</label>
           <span class="ajuda" id="a3">Exemplo: "fazer ata e cobrar o que foi combinado".</span>
-          <textarea id="q3" name="q3" aria-describedby="a3" required></textarea>
+          <textarea id="q3" name="q3" aria-describedby="a3" required data-valida="texto"></textarea>
         </div>
         <div class="campo">
           <label for="q4"><span class="n">4.</span>Já tentaram usar IA? O que aconteceu?</label>
           <span class="ajuda" id="a4">Pode ser "nunca tentamos".</span>
-          <textarea id="q4" name="q4" aria-describedby="a4" required></textarea>
+          <textarea id="q4" name="q4" aria-describedby="a4" required data-valida="texto"></textarea>
         </div>
         <fieldset class="campo" id="f-q5">
           <legend><span class="n">5.</span>Quem decide um investimento como este?</legend>
@@ -1217,20 +1226,41 @@ mark.pend{display:inline;background:var(--pend-soft);color:var(--pend-ink);font-
           </div>
         </fieldset>
         <div class="dois-campos">
-          <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" required></div>
-          <div class="campo"><label for="empresa">Nome da empresa</label><input type="text" id="empresa" name="empresa" autocomplete="organization" required></div>
+          <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" required maxlength="120" data-valida="texto"></div>
+          <div class="campo"><label for="empresa">Nome da empresa</label><input type="text" id="empresa" name="empresa" autocomplete="organization" required data-valida="texto"></div>
         </div>
+        <!-- Contato: some quando a pessoa já deixou o contato na página institucional (fica só nesta aba). -->
+        <div class="dois-campos" id="bloco-contato">
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <span class="ajuda" id="email-ajuda">O e-mail que você mais lê.</span>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"
+              data-valida="email" data-msg-vazio="Escreva o seu e-mail." aria-describedby="email-ajuda email-erro">
+            <p class="erro-campo" id="email-erro" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone com DDD</label>
+            <span class="ajuda" id="telefone-ajuda">De preferência o seu WhatsApp. Exemplo: (11) 98765-4321.</span>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" required maxlength="20"
+              data-valida="telefone" data-msg-vazio="Escreva o seu telefone com DDD." aria-describedby="telefone-ajuda telefone-erro">
+            <p class="erro-campo" id="telefone-erro" hidden></p>
+          </div>
+        </div>
+        <p class="contato-salvo" id="contato-salvo" hidden>Vamos usar o contato que você já deixou: <b id="contato-salvo-dados"></b>. <button type="button" id="trocar-contato">Usar outro contato</button></p>
         <label class="concorda" for="ok">
           <input type="checkbox" id="ok" name="ok" required aria-describedby="priv-form">
-          <span>Concordo em enviar estas respostas à Singullar Group pelo WhatsApp e em ser contatado sobre esta conversa.</span>
+          <span>Concordo em enviar estas respostas à Singullar Group pelo WhatsApp e em receber mensagens dela, por WhatsApp e por e-mail, sobre esta conversa.</span>
         </label>
-        <p class="priv-form" id="priv-form"><strong>Privacidade.</strong> Esta página não guarda as suas respostas: elas vão direto da sua tela para o WhatsApp da Singullar Group, e só quando você envia a mensagem. Usamos os dados apenas para responder a esta avaliação. Para pedir a exclusão, escreva no mesmo WhatsApp.</p>
-        <p class="erro" id="erro" role="alert" hidden>Falta responder alguma pergunta ou marcar a concordância.</p>
+        <p class="priv-form" id="priv-form"><strong>Privacidade.</strong> As suas respostas vão da sua tela para o WhatsApp da Singullar Group, e só quando você envia a mensagem. O nome, o e-mail e o telefone ficam registrados para a Singullar falar com você sobre esta avaliação. Para pedir a exclusão, escreva no mesmo WhatsApp. <a href="/privacidade/">Privacidade e cookies</a></p>
+        <p class="erro" id="erro" role="alert" hidden>Falta responder alguma pergunta, conferir o contato ou marcar a concordância.</p>
         <p class="ok-previa" id="ok-previa" role="status" hidden>Prévia: na página publicada, o WhatsApp abriria agora com as respostas. Aqui nada foi enviado.</p>
         <div class="envio">
-          <button class="btn" type="submit">Enviar pelo WhatsApp
+          <button class="btn" type="submit" id="preparar">Preparar a mensagem
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <p>O WhatsApp abre com as respostas escritas. Você confere e envia.</p>
+          <p id="envio-ajuda">Depois, o WhatsApp abre com as respostas escritas. Você confere e envia.</p>
+          <p class="ok-previa" id="whats-pronto" role="status" hidden>Mensagem pronta. Toque em "Abrir o WhatsApp": as respostas já vão escritas. Você confere e envia.</p>
+          <a class="btn" id="abrir-whats" href="https://wa.me/5511933697685" hidden>Abrir o WhatsApp
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </form>
       <div class="previa-col">
@@ -1244,6 +1274,7 @@ mark.pend{display:inline;background:var(--pend-soft);color:var(--pend-ink);font-
   </div>
 </dialog>
 
+<script src="/captacao.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1498,31 +1529,127 @@ mark.pend{display:inline;background:var(--pend-soft);color:var(--pend-ink);font-
     balao.append(h);
   }
 
+  /* Validação: o navegador só deixa o "submit" acontecer com tudo certo (setCustomValidity em
+     captacao.js), porque o Traqueamento lê o e-mail e o telefone neste evento e emite o Lead. */
+  const C = window.SGContato;
+  if (!C) {
+    /* captacao.js não carregou: sem validação não há envio. Nada vai para a URL (o form é POST e o
+       envio é barrado aqui); a pessoa recebe o WhatsApp da Singullar, sem dados dela no link. */
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const erro = $("erro");
+      erro.replaceChildren("Não conseguimos preparar a mensagem agora. Fale com a Singullar direto no ");
+      const a = document.createElement("a");
+      a.href = "https://wa.me/" + WHATSAPP;
+      a.textContent = "WhatsApp (11) 93369-7685";
+      erro.append(a, ".");
+      erro.hidden = false;
+      a.focus();
+    });
+    return;
+  }
+  const validacao = C.preparar(form, () => validar(true));
+
   function validar(focar) {
+    validacao.sincronizar();
     const faltando = [];
-    ["q1", "q3", "q4", "nome", "empresa"].forEach((id) => {
-      const ok = !!valor(id);
-      $(id).setAttribute("aria-invalid", ok ? "false" : "true");
-      if (!ok) faltando.push($(id));
+    Array.prototype.forEach.call(form.elements, (el) => {
+      if (!el.willValidate || el.tagName === "BUTTON") return;
+      const ok = el.validity.valid;
+      if (el.type === "radio") {
+        const primeiro = form.querySelector('input[name="' + el.name + '"]');
+        if (!ok && faltando.indexOf(primeiro) === -1) faltando.push(primeiro);
+        return;
+      }
+      el.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (!ok) faltando.push(el);
     });
     ["q2", "q5"].forEach((id) => {
       const ok = !!valor(id);
       const radios = form.querySelectorAll('input[name="' + id + '"]');
       $("f-" + id).querySelector(".opcoes").classList.toggle("invalido", !ok);
       radios.forEach((r) => r.setAttribute("aria-invalid", ok ? "false" : "true"));
-      if (!ok) faltando.push(radios[0]);
     });
-    const ok = $("ok");
-    ok.setAttribute("aria-invalid", ok.checked ? "false" : "true");
-    if (!ok.checked) faltando.push(ok);
     const falta = faltando.length > 0;
     $("erro").hidden = !falta;
     if (falta && focar) faltando[0].focus();
     return !falta;
   }
 
-  form.addEventListener("input", (e) => { previa(e.target.name); if (!$("erro").hidden) validar(false); });
-  form.addEventListener("change", () => { if (!$("erro").hidden) validar(false); });
+  /* Contato já deixado na página institucional (nesta aba): não pede de novo. Os campos de e-mail e
+     telefone saem do formulário, então este envio não gera um segundo Lead. */
+  const blocoContato = $("bloco-contato");
+  const lugarContato = document.createComment("contato");
+  function usarSalvo(salvo) {
+    blocoContato.replaceWith(lugarContato);
+    $("contato-salvo-dados").textContent = salvo.email + " · " + C.telefoneLegivel(salvo.telefone);
+    $("contato-salvo").hidden = false;
+    if (!valor("nome")) form.elements.nome.value = salvo.nome;
+  }
+  $("trocar-contato").addEventListener("click", () => {
+    C.esquecer();
+    lugarContato.replaceWith(blocoContato);
+    $("contato-salvo").hidden = true;
+    validacao.limpar();
+    $("email").focus();
+  });
+  const salvo = C.ler();
+  if (salvo) usarSalvo(salvo);
+
+  /* O Lead não saiu na página institucional (o Traqueamento não tinha carregado no envio):
+     registra aqui, pela interface pública do script (identify + track), assim que ele carregar, sem prazo
+     enquanto a página estiver aberta. Uma espera só por vez; "ouvido" é relido na hora de registrar. */
+  let pendenteEsperando = false;
+  function registrarPendente() {
+    if (pendenteEsperando) return;
+    const s0 = C.ler();
+    if (!s0 || s0.ouvido) return;
+    pendenteEsperando = true;
+    C.quandoRastreio(() => {
+      pendenteEsperando = false;
+      const s = C.ler();
+      if (!s || s.ouvido) return;
+      try {
+        window.lt.identify({ name: s.nome, email: s.email, phone: "+" + s.telefone });
+        window.lt.track("Lead", { form_id: "form-contato" });
+        s.ouvido = true;
+        C.guardar(s);
+      } catch (x) { /* o Traqueamento recusou: o contato continua só nesta aba */ }
+    });
+  }
+  if (document.readyState === "complete") registrarPendente();
+  else window.addEventListener("load", registrarPendente, { once: true });
+
+  /* Saída para o WhatsApp: um link de verdade, clicado pela pessoa. O Traqueamento só acrescenta o
+     "Cód. XXXXX" à mensagem num clique em a[href] para wa.me (ele troca o href no próprio clique). */
+  const linkWhats = $("abrir-whats");
+  const botaoPreparar = $("preparar");
+  let pronto = false;
+  const urlWhats = () => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem());
+  const formValido = () => Array.prototype.every.call(form.elements, (el) => !el.willValidate || el.validity.valid);
+  function mostrarWhats(sim) {
+    pronto = sim;
+    linkWhats.hidden = !sim;
+    $("whats-pronto").hidden = !sim;
+    botaoPreparar.hidden = sim;
+    $("envio-ajuda").hidden = sim;
+    if (sim) linkWhats.href = urlWhats();
+  }
+  linkWhats.addEventListener("click", (e) => {
+    if (!PREVIA) return;
+    e.preventDefault();
+    $("ok-previa").hidden = false;
+  });
+
+  form.addEventListener("input", (e) => {
+    previa(e.target.name);
+    if (!$("erro").hidden) validar(false);
+    if (pronto) { if (formValido()) linkWhats.href = urlWhats(); else mostrarWhats(false); }
+  });
+  form.addEventListener("change", () => {
+    if (!$("erro").hidden) validar(false);
+    if (pronto && !formValido()) mostrarWhats(false);
+  });
   form.addEventListener("focusin", (e) => previa(e.target.name));
   form.addEventListener("focusout", () => previa(null));
   previa(null);
@@ -1530,8 +1657,17 @@ mark.pend{display:inline;background:var(--pend-soft);color:var(--pend-ink);font-
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!validar(true)) return;
-    if (PREVIA) { $("ok-previa").hidden = false; return; }
-    window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem());
+    if (form.elements.email && form.elements.telefone) {
+      const novo = { nome: valor("nome").slice(0, 120), email: valor("email"), telefone: C.telefoneGuardado(valor("telefone")) };
+      const antes = C.ler();
+      /* Mesmo contato já registrado nesta aba: não volta a ficar pendente. */
+      const jaOuvido = !!(antes && antes.ouvido && antes.email === novo.email && antes.telefone === novo.telefone);
+      novo.ouvido = jaOuvido || C.rastreioPronto();
+      C.guardar(novo);
+      if (!C.rastreioPronto()) registrarPendente();
+    }
+    mostrarWhats(true);
+    linkWhats.focus();
   });
 })();
 </script>
